@@ -1,0 +1,208 @@
+{
+ "big-o": {
+  "term": "Big-O (O)",
+  "def": "An upper bound on growth: f(n) = O(g(n)) means f grows no faster than g, up to a constant factor, for large n.",
+  "lessons": [
+   "4.1"
+  ]
+ },
+ "big-omega": {
+  "term": "Big-Omega (Ω)",
+  "def": "A lower bound on growth: the cost grows at least as fast as the given function, up to a constant factor.",
+  "lessons": [
+   "4.1"
+  ]
+ },
+ "big-theta": {
+  "term": "Big-Theta (Θ)",
+  "def": "A tight bound: both O and Ω hold, so the growth is exactly the given function up to constant factors.",
+  "lessons": [
+   "4.1"
+  ]
+ },
+ "amortized-cost": {
+  "term": "Amortized cost",
+  "def": "The worst-case total cost of any sequence of operations divided by the number of operations. A single operation may still be expensive; no randomness is involved.",
+  "lessons": [
+   "4.1",
+   "4.4"
+  ]
+ },
+ "recurrence": {
+  "term": "Recurrence",
+  "def": "An equation that gives an algorithm's cost on input size n in terms of its cost on smaller inputs, such as T(n) = 2T(n/2) + n.",
+  "lessons": [
+   "4.1"
+  ]
+ },
+ "recursion-tree": {
+  "term": "Recursion tree",
+  "def": "A drawing with one node per recursive call, labelled with the work that call does itself. Summing the labels level by level solves the recurrence.",
+  "lessons": [
+   "4.1"
+  ]
+ },
+ "auxiliary-space": {
+  "term": "Auxiliary space",
+  "def": "Extra memory an algorithm uses beyond its input, including buffers and the stack frames of active recursive calls.",
+  "lessons": [
+   "4.1",
+   "4.7"
+  ]
+ },
+ "monotone-property": {
+  "term": "Monotone (window) property",
+  "def": "A rule about a range that, once broken by growing the range, stays broken until the range shrinks. Sliding windows rely on it.",
+  "lessons": [
+   "4.2"
+  ]
+ },
+ "complement": {
+  "term": "Complement (in pair-sum problems)",
+  "def": "The value that would complete a pair: for target t and element x, the complement is t − x.",
+  "lessons": [
+   "4.2"
+  ]
+ },
+ "sliding-window": {
+  "term": "Sliding window",
+  "def": "A contiguous range [left…right] that moves along an array or string, growing on the right and shrinking on the left, so each index is processed a constant number of times.",
+  "lessons": [
+   "4.2",
+   "4.4"
+  ]
+ },
+ "prefix-sum": {
+  "term": "Prefix sum",
+  "def": "P[i], the sum of the first i elements (P[0] = 0). Any range sum is a difference of two prefix sums.",
+  "lessons": [
+   "4.2"
+  ]
+ },
+ "dummy-node": {
+  "term": "Dummy (sentinel) node",
+  "def": "An extra node placed before the real head of a linked list so that inserting or deleting at the head needs no special case.",
+  "lessons": [
+   "4.3"
+  ]
+ },
+ "floyd-cycle": {
+  "term": "Floyd’s cycle detection (tortoise and hare)",
+  "def": "Two pointers move through a sequence at speeds 1 and 2; they meet if and only if there is a cycle. Uses O(1) memory.",
+  "lessons": [
+   "4.3"
+  ]
+ },
+ "deque": {
+  "term": "Deque",
+  "def": "A double-ended queue: elements can be added and removed at both the front and the back. In Java, the Deque interface; ArrayDeque is the usual implementation.",
+  "lessons": [
+   "4.4"
+  ]
+ },
+ "ring-buffer": {
+  "term": "Ring buffer (circular array)",
+  "def": "An array used as a circle: head and tail indices move forward and wrap from the last slot to slot 0, so adding and removing at the ends never shifts elements.",
+  "lessons": [
+   "4.4"
+  ]
+ },
+ "monotonic-stack": {
+  "term": "Monotonic stack",
+  "def": "A stack kept in increasing or decreasing order; each new element pops those it beats. Each element is pushed and popped once, giving O(n) for next-greater-style problems.",
+  "lessons": [
+   "4.4"
+  ]
+ },
+ "comparison-sort": {
+  "term": "Comparison sort",
+  "def": "A sorting algorithm that learns about order only by comparing pairs of elements. Any such sort needs about n lg n compares in the worst case.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "stable-sort": {
+  "term": "Stable sort",
+  "def": "A sort that keeps elements with equal keys in their original relative order, which makes sorting by several keys work.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "pivot": {
+  "term": "Pivot (quicksort)",
+  "def": "The element a partition step compares everything against; it ends in its final sorted position, with smaller elements on one side.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "counting-sort": {
+  "term": "Counting sort (key-indexed counting)",
+  "def": "Sorts items whose keys are small integers by counting each key and computing positions from the counts. Θ(n + R) time, stable, no comparisons.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "radix-sort": {
+  "term": "LSD radix sort",
+  "def": "Sorts fixed-length keys by running a stable counting sort on each digit, least significant first.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "timsort": {
+  "term": "TimSort",
+  "def": "A stable, adaptive merge sort that finds existing sorted runs and merges them; Java uses it for object arrays and List.sort.",
+  "lessons": [
+   "4.5"
+  ]
+ },
+ "loop-invariant": {
+  "term": "Loop invariant",
+  "def": "A statement that is true before and after every iteration of a loop; choosing it first makes boundary updates in searches easy to get right.",
+  "lessons": [
+   "4.6"
+  ]
+ },
+ "lower-bound": {
+  "term": "Lower bound / upper bound (search)",
+  "def": "lower_bound(key) is the first index whose value is at least key; upper_bound(key) is the first index whose value is greater than key.",
+  "lessons": [
+   "4.6"
+  ]
+ },
+ "monotone-predicate": {
+  "term": "Monotone predicate",
+  "def": "A yes/no test over ordered values that is false up to some point and true from then on, so binary search can find the switch point.",
+  "lessons": [
+   "4.6"
+  ]
+ },
+ "tree-height": {
+  "term": "Height (of a tree)",
+  "def": "The number of edges on the longest root-to-leaf path; a single node has height 0. Some sources, including the notes, count nodes instead (one more).",
+  "lessons": [
+   "4.7"
+  ]
+ },
+ "tree-diameter": {
+  "term": "Diameter (of a tree)",
+  "def": "The number of edges on the longest path between any two nodes; the path need not pass through the root.",
+  "lessons": [
+   "4.7"
+  ]
+ },
+ "bst": {
+  "term": "Binary search tree (BST)",
+  "def": "A binary tree where every key in a node's left subtree is smaller and every key in its right subtree is larger, so inorder traversal is sorted.",
+  "lessons": [
+   "4.7"
+  ]
+ },
+ "inorder-successor": {
+  "term": "Inorder successor",
+  "def": "The node that comes next in inorder traversal; for a node with a right subtree, the smallest key in that subtree.",
+  "lessons": [
+   "4.7"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+# Project: Interactive, mobile-responsive learning web page
+
+## 1. Goal
+Build a new, self-contained learning web page from the PDF files in `Study_29Dec2025\` and from in-depth online research. A learner should be able to study the topic end to end from this page alone, with explanations, visuals, practice, and progress tracking.
+
+- **Topic / subject:** [e.g. "Java concurrency", "Indian income-tax basics". If unsure, infer it from the PDFs and tell me what you inferred.]
+- **Target learner:** [e.g. working engineer, beginner, exam candidate] with [beginner / intermediate / advanced] prior knowledge
+- **Learning goal:** [e.g. "pass the exam", "be able to explain and apply X", "interview prep"]
+- **Language:** English
+
+## 2. Working rules
+This is a new project. Work in phases and stop at each CHECKPOINT for my confirmation before continuing.
+- Do not modify, move, rename, or delete anything in `Study_29Dec2025\`. Treat it as read-only. Write all output to a new folder, `learning-page/`.
+- If any step fails (unreadable PDF, failed fetch, build error), halt and report the error. Do not silently work around it or skip content.
+- Don't invent facts. Every claim must come from a PDF or a cited web source. Mark anything uncertain.
+
+## 3. Phase 1: Inventory the PDFs (read-only)
+1. List every PDF in the folder with file name, page count, and a one-line description.
+2. Extract text from each. Where a PDF is scanned or image-based, use OCR and flag lower-confidence extractions. Also extract tables, figures, diagrams, formulas, and code blocks.
+3. Report anything unreadable, duplicated, outdated, or contradicting another file.
+4. Build a concept map: topics, subtopics, prerequisites, and which PDF covers each.
+
+**CHECKPOINT 1:** Show me the inventory, the inferred topic, and the concept map. Wait for my approval or corrections.
+
+## 4. Phase 2: Online research
+1. Identify gaps and weak spots in the PDFs: missing context, outdated material, thin explanations, and no worked examples.
+2. Research each gap in depth, running separate searches per subtopic. Prefer primary and authoritative sources (official docs, standards, government or regulator sites, peer-reviewed papers, well-regarded textbooks). Avoid low-quality SEO content.
+3. Where sources disagree with each other or with the PDFs, record both views and say which you trust and why.
+4. Record each fact's source URL and retrieval date. Paraphrase everything and don't copy long passages verbatim.
+5. Check anything time-sensitive (versions, rates, rules, dates) against current sources. Today is 2 Dec 2026.
+
+**CHECKPOINT 2:** Show me a research summary covering what the PDFs cover, what the web added, any conflicts, and the source list. Wait for my approval.
+
+## 5. Phase 3: Design the learning structure
+Propose, before building:
+- A module and lesson outline, ordered from fundamentals to advanced and following the prerequisites from the concept map.
+- For each lesson: learning objectives, key ideas, worked examples, a visual or interactive element, and a practice set.
+- The visual style: a clean, readable, distraction-free design with light and dark themes.
+
+**CHECKPOINT 3:** Show me the outline and a short wireframe description. Wait for my approval.
+
+## 6. Phase 4: Build the page
+
+### Technical constraints
+- Plain HTML, CSS, and JavaScript, with no build step, so I can open `index.html` directly. Use a CDN library only if it clearly helps, and say why.
+- Keep it offline-friendly, with no required backend and no login.
+- Store progress, bookmarks, and notes in `localStorage`, wrapped in try/catch so the page still works if storage is unavailable.
+- Mobile-first and responsive across about 320px phones, tablets, and desktop.
+- Accessible: semantic HTML, keyboard navigation, visible focus states, ARIA labels where needed, WCAG AA contrast, and `prefers-reduced-motion` support.
+- Fast: lazy-load heavy elements and keep the total size small.
+
+### Required features
+**Navigation and layout**
+- Sticky header with a collapsible sidebar (a hamburger drawer on mobile), a top progress bar, and next/previous lesson buttons.
+- Full-text search across all lessons, with a table of contents per lesson.
+
+**Learning content**
+- Each lesson has objectives, concise explanations, worked examples, key takeaways, and a "Common mistakes" box.
+- Collapsible "Go deeper" sections for advanced detail.
+- Inline glossary: hovering or tapping a term shows its definition.
+- Source attribution per lesson, indicating whether the material came from a PDF (with file name and page) or from the web (with link).
+
+**Interactivity**
+- Interactive diagrams, flowcharts, or step-through animations for processes and concepts [list the best candidates once the content is known].
+- Calculators or simulators where the topic is numeric or procedural.
+- Flashcards with flip, shuffle, and "mark as known", plus spaced-repetition-style ordering.
+- Quizzes (multiple choice, true/false, fill-in-the-blank, and scenario-based) with instant feedback, an explanation of each answer, and a final score summary. Add a mixed review quiz and a timed mode.
+- Collapsible, self-checkable exercises.
+
+**Progress and personalization**
+- Per-lesson completion checkmarks, overall progress, weak-topic highlighting based on quiz results, and a "continue where you left off" button.
+- Personal notes per lesson and bookmarks.
+- Light and dark theme toggle, adjustable font size, and a print-friendly stylesheet.
+
+### Content quality bar
+- Explain concepts the way a good teacher would, using plain language, analogies, and real examples. Don't just reproduce the PDFs.
+- Every lesson builds on the previous ones, with no unexplained jargon.
+- Include a cheat sheet or summary page, and a "what to study next" page with curated links.
+
+**CHECKPOINT 4:** Build in stages. Show me the shell (layout, navigation, theme) first, then the first full lesson as a template, and wait for approval before building the remaining lessons.
+
+## 7. Phase 5: Verify
+1. Check content accuracy against the PDFs and cited sources, and spot-check every quiz answer.
+2. Test in a real browser at 360px, 768px, and 1280px widths. Check touch targets (at least 44px), horizontal scroll, and menu behavior.
+3. Test keyboard-only navigation, reload persistence, offline behavior, and console errors.
+4. Run a Lighthouse-style check for accessibility and performance, and fix issues found.
+5. List any known limitations.
+
+## 8. Deliverables
+- `learning-page/index.html` plus any `css/`, `js/`, and `assets/` folders.
+- `learning-page/SOURCES.md` listing every PDF and web source with link and retrieval date.
+- `learning-page/README.md` with how to open, update, and extend the content.
+- A short final report covering what was built, what the web research added beyond the PDFs, open questions, and suggested next improvements.

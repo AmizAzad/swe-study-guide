@@ -1,0 +1,28 @@
+---
+title: "One lesson, from the learner’s side"
+---
+stateDiagram-v2
+  direction LR
+  s0: Planned lesson (not written yet)
+  s1: Open, quiz not taken
+  s2: Completed ✓, quiz not taken
+  s3: Open, quiz passed
+  s4: Open, flagged ⚑ for review
+  s5: Completed ✓, quiz passed
+  s6: Completed ✓, flagged ⚑ for review
+  [*] --> s0
+  [*] --> s1
+  s1 --> s2: you press Mark complete
+  s1 --> s3: quiz#58; all correct
+  s1 --> s4: quiz#58; you miss a question
+  s2 --> s1: you press undo
+  s2 --> s5: quiz#58; all correct
+  s2 --> s6: quiz#58; you miss a question
+  s3 --> s5: you press Mark complete
+  s3 --> s4: quiz#58; you miss a question
+  s4 --> s6: you press Mark complete
+  s4 --> s3: quiz#58; all correct
+  s5 --> s3: you press undo
+  s5 --> s6: quiz#58; you miss a question
+  s6 --> s4: you press undo
+  s6 --> s5: quiz#58; all correct

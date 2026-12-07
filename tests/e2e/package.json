@@ -1,0 +1,9 @@
+{
+  "name": "swe-study-guide-e2e",
+  "private": true,
+  "description": "Browser checks for the study guide. Dev-only; the page itself needs no build or install. Uses the installed Chrome (set CHROME to override the path).",
+  "scripts": {
+    "test": "node lessons.test.js && node shell.test.js ../../index.html ./shots && node lesson33.test.js ../../index.html ./shots && node widgets.test.js ./shots && node progress-rules.test.js && node sim-gc.test.js && node sim-threadpool.test.js && node sim-blockingqueue.test.js"
+  },
+  "devDependencies": { "playwright-core": "1.49.1" }
+}

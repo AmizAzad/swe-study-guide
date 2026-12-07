@@ -1,0 +1,171 @@
+{
+  "defensive-copy": {
+    "term": "Defensive copy",
+    "def": "A copy of a mutable argument (or field) made so that the caller and the object no longer share it. Taken in the constructor and, if needed, in getters.",
+    "lessons": [
+      "1.6"
+    ]
+  },
+  "record-class": {
+    "term": "Record",
+    "def": "A final class (Java 16+) declared by its components, for which the compiler generates private final fields, accessors, a canonical constructor and value-based equals, hashCode and toString.",
+    "lessons": [
+      "1.6",
+      "1.9"
+    ]
+  },
+  "canonical-constructor": {
+    "term": "Canonical constructor",
+    "def": "The record constructor whose parameters match the record header. Every way of creating a record, including deserialization, goes through it.",
+    "lessons": [
+      "1.6"
+    ]
+  },
+  "compact-constructor": {
+    "term": "Compact constructor",
+    "def": "A record constructor written without a parameter list. It validates or normalises the implicit parameters; the fields are assigned automatically at the end.",
+    "lessons": [
+      "1.6"
+    ]
+  },
+  "shallow-immutability": {
+    "term": "Shallow immutability",
+    "def": "Final fields that always point at the same objects, while those objects may still change. Records are shallowly immutable unless their components are immutable too.",
+    "lessons": [
+      "1.6"
+    ]
+  },
+  "nested-class": {
+    "term": "Nested class",
+    "def": "Any class declared inside another class or interface: a static nested class, a member inner class, a local class or an anonymous class.",
+    "lessons": [
+      "1.7"
+    ]
+  },
+  "inner-class": {
+    "term": "Inner class",
+    "def": "A nested class that is not explicitly or implicitly static (JLS 8.1.3): a member inner class, a local class or an anonymous class. Static nested classes are not inner classes.",
+    "lessons": [
+      "1.7"
+    ]
+  },
+  "enclosing-instance": {
+    "term": "Enclosing instance",
+    "def": "The outer object an inner-class object belongs to. javac stores it in a synthetic this$0 field when the inner class uses it, which keeps the outer object reachable.",
+    "lessons": [
+      "1.7"
+    ]
+  },
+  "class-initialization": {
+    "term": "Class initialization",
+    "def": "Running a class’s static field initializers and static blocks, once, just before its first instance creation, static method call or non-constant static field access. The superclass is initialized first.",
+    "lessons": [
+      "1.7"
+    ]
+  },
+  "instance-initializer": {
+    "term": "Instance initializer",
+    "def": "A { … } block in a class body (or a field initializer) that runs for every new object, after super(…) returns and before the rest of the constructor body.",
+    "lessons": [
+      "1.7"
+    ]
+  },
+  "checked-exception": {
+    "term": "Checked exception",
+    "def": "Throwable and its subclasses except RuntimeException, Error and their subclasses. The compiler requires code to catch it or declare it with throws.",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "unchecked-exception": {
+    "term": "Unchecked exception",
+    "def": "A RuntimeException or Error (or a subclass). No catch or throws clause is required, but it propagates exactly like a checked one.",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "try-with-resources": {
+    "term": "try-with-resources",
+    "def": "A try statement that declares AutoCloseable resources in its header and closes them automatically, in reverse order, when the block ends.",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "suppressed-exception": {
+    "term": "Suppressed exception",
+    "def": "An exception (typically from close()) attached to the primary exception with addSuppressed instead of replacing it. Read it with getSuppressed().",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "exception-translation": {
+    "term": "Exception translation",
+    "def": "Catching a lower layer’s exception at a boundary and throwing one that makes sense to the layer above, so storage or protocol details do not leak into its API.",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "exception-chaining": {
+    "term": "Exception chaining",
+    "def": "Passing the original exception as the cause of a new one (new X(msg, cause)), so the full chain is kept for diagnosis and available via getCause().",
+    "lessons": [
+      "1.8"
+    ]
+  },
+  "type-pattern": {
+    "term": "Type pattern",
+    "def": "A pattern such as String s that tests whether a value has a type and, if it does, binds it to a new variable, used with instanceof (Java 16+) and switch (Java 21+).",
+    "lessons": [
+      "1.9"
+    ]
+  },
+  "record-pattern": {
+    "term": "Record pattern",
+    "def": "A pattern such as Rect(Point p1, var p2) that matches a record and binds its components, nested to any depth (final in Java 21).",
+    "lessons": [
+      "1.9"
+    ]
+  },
+  "sealed-class": {
+    "term": "Sealed class or interface",
+    "def": "A type whose permits clause lists every allowed direct subtype (Java 17+). Each subtype must be final, sealed or non-sealed.",
+    "lessons": [
+      "1.9"
+    ]
+  },
+  "exhaustive-switch": {
+    "term": "Exhaustive switch",
+    "def": "A switch whose labels cover every possible value of the selector, checked by the compiler. Over a sealed type this needs no default, so a new subtype becomes a compile error.",
+    "lessons": [
+      "1.9"
+    ]
+  },
+  "zone-offset": {
+    "term": "Zone offset vs zone ID",
+    "def": "An offset such as +01:00 is a fixed difference from UTC. A zone ID such as Europe/London is a set of rules saying which offset applies at each moment, including daylight saving.",
+    "lessons": [
+      "1.10"
+    ]
+  },
+  "dst-gap": {
+    "term": "DST gap",
+    "def": "Local times that never occur because clocks jump forward. java.time moves a local time in a gap forward by the gap’s length.",
+    "lessons": [
+      "1.10"
+    ]
+  },
+  "dst-overlap": {
+    "term": "DST overlap",
+    "def": "Local times that occur twice because clocks go back. java.time keeps the previous (or earlier) offset; withLaterOffsetAtOverlap() picks the other.",
+    "lessons": [
+      "1.10"
+    ]
+  },
+  "bigdecimal-scale": {
+    "term": "Scale (BigDecimal)",
+    "def": "The number of digits after the decimal point. 100.00 has unscaled value 10000 and scale 2; BigDecimal.equals compares scale as well as value.",
+    "lessons": [
+      "1.10"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-font="m">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget gallery (dev)</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/widgets.css">
+  <style>main { max-width: 800px; margin: 0 auto; padding: 16px; } .theme { position: fixed; right: 8px; top: 8px; }</style>
+</head>
+<body>
+<button class="btn theme" type="button" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'">Toggle theme</button>
+<main id="main">
+  <h1>Widget gallery (development only)</h1>
+  <p>Mounts every engine with sample data. Used by tests/e2e/widgets.test.js; not linked from the guide.</p>
+  <div id="w-stepper"></div><div id="w-sm"></div><div id="w-av-array"></div><div id="w-av-tree"></div>
+  <div id="w-av-graph"></div><div id="w-av-list"></div><div id="w-calc"></div><div id="w-dt"></div><div id="w-tv"></div>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>window.LP = { catalog: { lessons: [], modules: [], parts: [] } };</script>
+<script src="../js/store.js"></script>
+<script src="../js/highlight.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/widgets/stepper.js"></script>
+<script src="../js/widgets/statemachine.js"></script>
+<script src="../js/widgets/algoviz.js"></script>
+<script src="../js/widgets/calc.js"></script>
+<script src="../js/widgets/decision.js"></script>
+<script src="../js/widgets/tableviz.js"></script>
+<script>
+var W = LP.widgets;
+W.stepper.mount(document.getElementById('w-stepper'), { title: 'Sample stepper', steps: [
+  { title: 'One', html: '<svg viewBox="0 0 200 60" width="200"><title>Box A</title><rect x="10" y="10" width="80" height="40" rx="8" fill="none" stroke="currentColor"/><text x="50" y="35" text-anchor="middle">A</text></svg>', caption: 'First step.' },
+  { title: 'Two', html: '<p>Second step with <code>code</code>.</p>', caption: 'Second step.' },
+  { title: 'Three', html: '<p>Third.</p>', caption: 'Done.' } ] });
+W.statemachine.mount(document.getElementById('w-sm'), { title: 'Sample state machine', initial: 'A', width: 520, height: 200,
+  states: [{ id: 'A', label: 'NEW', x: 90, y: 100 }, { id: 'B', label: 'RUNNABLE', x: 270, y: 100 }, { id: 'C', label: 'TERMINATED', x: 440, y: 100 }],
+  transitions: [{ from: 'A', to: 'B', label: 'start()' }, { from: 'B', to: 'C', label: 'run() returns' }],
+  illegal: [{ from: 'B', label: 'start() again', note: 'IllegalThreadStateException.' }] });
+W.algoviz.mount(document.getElementById('w-av-array'), { title: 'Sample array', kind: 'array', legend: { cmp: 'compared', done: 'sorted' }, frames: [
+  { array: [5, 1, 4], marks: { 0: 'cmp', 1: 'cmp' }, ptr: { i: 0 }, caption: 'Compare 5 and 1.', vars: { swaps: 0 } },
+  { array: [1, 5, 4], marks: { 0: 'swap', 1: 'swap' }, caption: 'Swap.', vars: { swaps: 1 } },
+  { array: [1, 4, 5], marks: { 0: 'done', 1: 'done', 2: 'done' }, caption: 'Sorted.' } ] });
+W.algoviz.mount(document.getElementById('w-av-tree'), { title: 'Sample tree', kind: 'tree', frames: [
+  { root: 'b', nodes: { a: { v: 10 }, b: { v: 20, l: 'a', r: 'c' }, c: { v: 30 } }, marks: { b: 'active' }, caption: 'Balanced.' },
+  { root: 'b', nodes: { a: { v: 10 }, b: { v: 20, l: 'a', r: 'c' }, c: { v: 30, r: 'd' }, d: { v: 40, note: 'new' } }, marks: { d: 'done' }, caption: 'Insert 40.' } ] });
+W.algoviz.mount(document.getElementById('w-av-graph'), { title: 'Sample graph', kind: 'graph', directed: true,
+  nodes: [{ id: 'A', x: 40, y: 40 }, { id: 'B', x: 200, y: 40 }, { id: 'C', x: 120, y: 150 }], edges: [{ a: 'A', b: 'B', w: 4 }, { a: 'A', b: 'C', w: 1 }, { a: 'C', b: 'B', w: 2 }],
+  frames: [{ nodeMarks: { A: 'active' }, labels: { A: 'd=0', B: 'd=∞', C: 'd=∞' }, caption: 'Start at A.' },
+           { nodeMarks: { A: 'done', C: 'active' }, edgeMarks: { 'A-C': 'path' }, labels: { A: 'd=0', B: 'd=4', C: 'd=1' }, caption: 'Relax edges.' }] });
+W.algoviz.mount(document.getElementById('w-av-list'), { title: 'Sample list', kind: 'list', frames: [
+  { nodes: [{ id: 1, val: 1, next: 2 }, { id: 2, val: 2, next: 3 }, { id: 3, val: 3, next: 2 }], ptr: { slow: 1, fast: 2 }, marks: { 2: 'cmp' }, caption: 'Cycle back to 2.' },
+  { nodes: [{ id: 1, val: 1, next: 2 }, { id: 2, val: 2, next: null }], caption: 'Short.' } ] });
+W.calc.mount(document.getElementById('w-calc'), { title: 'Sample calculator',
+  inputs: [{ id: 'n', label: 'Entries', value: 64, min: 0, max: 1e9, step: 1 }, { id: 'lf', label: 'Load factor', type: 'select', value: '0.75', options: [['0.75', '0.75'], ['1', '1.0']] }],
+  compute: function (v) { var c = 1; while (c < Math.ceil(v.n / +v.lf)) c *= 2; return { rows: [{ label: 'Capacity', value: c, emph: true }, { label: 'Threshold', value: Math.floor(c * +v.lf) }], explain: '<p>Rounded up to a power of two.</p>' }; } });
+W.decision.mount(document.getElementById('w-dt'), { title: 'Sample decision', start: 'q1',
+  nodes: { q1: { q: 'Need key → value?', options: [{ label: 'Yes', next: 'q2' }, { label: 'No', result: 'list' }] }, q2: { q: 'Need order?', options: [{ label: 'Sorted', result: 'tree' }, { label: 'No', result: 'hash' }] } },
+  results: { list: { title: 'ArrayList', html: '<p>Sample.</p>' }, tree: { title: 'TreeMap', html: '<p>Sample.</p>' }, hash: { title: 'HashMap', html: '<p>Sample.</p>' } } });
+W.tableviz.mount(document.getElementById('w-tv'), { title: 'Sample tables', frames: [
+  { caption: 'Two tables.', tables: [{ title: 'emp', columns: ['id', 'dept'], rows: [[1, 10], [2, null]], mark: { rows: { 0: 'match' }, cells: { '1,1': 'null' } } }, { title: 'dept', columns: ['id', 'name'], rows: [[10, 'Eng']] }] },
+  { caption: 'Result.', tables: [{ title: 'LEFT JOIN', columns: ['id', 'name'], rows: [[1, 'Eng'], [2, null]], mark: { rows: { 1: 'null' } } }] } ] });
+</script>
+</body>
+</html>

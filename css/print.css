@@ -1,0 +1,20 @@
+/* Print: content only, black on white, expanded details, visible link URLs. */
+:root, :root[data-theme] {
+  --bg: #fff; --surface: #fff; --surface-2: #eee; --text: #000; --muted: #333; --border: #999;
+  --accent: #000; --code-bg: #f5f5f5;
+}
+@page { margin: 18mm 16mm; }
+body { font-size: 11pt; line-height: 1.5; }
+.topbar, .sidebar, .scrim, .skip-link, .lesson-toc-side, .lesson-toc-inline, .pager, .lesson-tools .btn,
+.toast, .gloss-tip, .copy-btn, .tabs [role="tablist"], .no-print, .read-progress { display: none !important; }
+.layout, .lesson-grid, .main { display: block !important; padding: 0 !important; max-width: none !important; }
+a { color: #000; text-decoration: underline; }
+.sources a[href^="http"]::after, .print-url a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; word-break: break-all; }
+details > *:not(summary) { display: block !important; }
+details > summary { list-style: none; font-weight: 700; }
+.callout, .codeblock, table, figure, .card { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+pre { white-space: pre-wrap; }
+.tabs [role="tabpanel"][hidden] { display: block !important; }
+details::details-content { content-visibility: visible !important; display: block !important; }
+.widget-controls, .hm-queue-host, .btn-row { display: none !important; }

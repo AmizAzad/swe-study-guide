@@ -1,0 +1,182 @@
+{
+ "priority-queue": {
+  "term": "Priority queue",
+  "def": "A collection where you can insert items in any order and always remove the smallest (or most urgent) one next. Java's java.util.PriorityQueue is a binary min-heap.",
+  "lessons": [
+   "4.10",
+   "4.15"
+  ]
+ },
+ "binary-heap": {
+  "term": "Binary heap",
+  "def": "A complete binary tree stored in an array, where every parent is ordered before its children. It gives O(log n) insert and remove-min and O(1) peek.",
+  "lessons": [
+   "4.10"
+  ]
+ },
+ "heap-order": {
+  "term": "Heap order",
+  "def": "The rule that every parent in a heap is less than or equal to its children (min-heap) or greater than or equal to them (max-heap). Only the root is guaranteed to be the extreme value.",
+  "lessons": [
+   "4.10"
+  ]
+ },
+ "heapify": {
+  "term": "Heapify",
+  "def": "Building a heap from an unordered array by sinking every parent, from the last parent back to the root. It takes O(n) time, at most 2n compares.",
+  "lessons": [
+   "4.10"
+  ]
+ },
+ "d-ary-heap": {
+  "term": "d-ary heap",
+  "def": "A heap where each node has d children instead of 2. The tree is shallower, so inserts are cheaper, but each sink step must compare d children.",
+  "lessons": [
+   "4.10"
+  ]
+ },
+ "graph": {
+  "term": "Graph",
+  "def": "A set of vertices (nodes) joined by edges. Edges may be directed or undirected, and may carry weights such as cost or distance.",
+  "lessons": [
+   "4.13",
+   "4.14",
+   "4.15"
+  ]
+ },
+ "adjacency-list": {
+  "term": "Adjacency list",
+  "def": "A graph representation that stores, for each vertex, the list of its neighbours. It uses V + E space and is the usual choice for sparse graphs.",
+  "lessons": [
+   "4.13"
+  ]
+ },
+ "bfs": {
+  "term": "Breadth-first search (BFS)",
+  "def": "A graph traversal that uses a FIFO queue to visit vertices in rings of increasing distance. It finds fewest-edge paths in O(V + E).",
+  "lessons": [
+   "4.13"
+  ]
+ },
+ "dfs": {
+  "term": "Depth-first search (DFS)",
+  "def": "A graph traversal that follows one path as deep as possible, then backtracks, using recursion or an explicit stack. It runs in O(V + E).",
+  "lessons": [
+   "4.13",
+   "4.14"
+  ]
+ },
+ "connected-component": {
+  "term": "Connected component",
+  "def": "A largest set of vertices in an undirected graph that can all reach each other. Counting them needs one traversal per unvisited vertex.",
+  "lessons": [
+   "4.13"
+  ]
+ },
+ "bipartite-graph": {
+  "term": "Bipartite graph",
+  "def": "A graph whose vertices split into two groups with every edge going between the groups. It is bipartite exactly when it has no odd-length cycle.",
+  "lessons": [
+   "4.13"
+  ]
+ },
+ "topological-order": {
+  "term": "Topological order",
+  "def": "An ordering of a directed graph's vertices in which every edge points from an earlier vertex to a later one. It exists exactly when the graph has no directed cycle.",
+  "lessons": [
+   "4.14"
+  ]
+ },
+ "dag": {
+  "term": "DAG (directed acyclic graph)",
+  "def": "A directed graph with no directed cycle. Build graphs, course prerequisites and task schedules are usually DAGs.",
+  "lessons": [
+   "4.14",
+   "4.15"
+  ]
+ },
+ "union-find": {
+  "term": "Union-find (disjoint-set union)",
+  "def": "A structure for disjoint sets with union (merge two sets) and find (return a set's representative). With union by rank and path compression each operation is almost constant time.",
+  "lessons": [
+   "4.14"
+  ]
+ },
+ "shortest-path": {
+  "term": "Shortest path",
+  "def": "A path between two vertices whose edge weights add up to the smallest possible total. With no weights, it is the path with the fewest edges.",
+  "lessons": [
+   "4.15"
+  ]
+ },
+ "relaxation": {
+  "term": "Relaxation (edge)",
+  "def": "Checking whether the best known distance to v plus the weight of edge v→w beats the best known distance to w, and if so updating it. Every shortest-path algorithm is an order of relaxations.",
+  "lessons": [
+   "4.15"
+  ]
+ },
+ "bellman-ford": {
+  "term": "Bellman-Ford algorithm",
+  "def": "A single-source shortest-path algorithm that relaxes every edge V − 1 times. It handles negative edge weights in O(V·E) and detects reachable negative cycles.",
+  "lessons": [
+   "4.15"
+  ]
+ },
+ "floyd-warshall": {
+  "term": "Floyd-Warshall algorithm",
+  "def": "An all-pairs shortest-path algorithm that tries each vertex k as an intermediate stop for every pair. It takes V³ time and V² space.",
+  "lessons": [
+   "4.15"
+  ]
+ },
+ "a-star": {
+  "term": "A* search",
+  "def": "A shortest-path search that orders vertices by cost so far plus a heuristic estimate of the remaining cost. It stays optimal when the heuristic never overestimates.",
+  "lessons": [
+   "4.15"
+  ]
+ },
+ "dynamic-programming": {
+  "term": "Dynamic programming (DP)",
+  "def": "Solving a problem by breaking it into overlapping subproblems, solving each one once, and storing the answers to build bigger answers.",
+  "lessons": [
+   "4.17"
+  ]
+ },
+ "memoization": {
+  "term": "Memoization",
+  "def": "Top-down dynamic programming: keep the recursive function, but cache each result so a repeated call returns the stored answer.",
+  "lessons": [
+   "4.17"
+  ]
+ },
+ "tabulation": {
+  "term": "Tabulation",
+  "def": "Bottom-up dynamic programming: fill a table of subproblem answers with loops, in an order where every entry's dependencies are already filled.",
+  "lessons": [
+   "4.17"
+  ]
+ },
+ "pseudo-polynomial": {
+  "term": "Pseudo-polynomial time",
+  "def": "Running time that is polynomial in the numeric value of an input (such as a knapsack capacity W) but exponential in the number of bits needed to write it.",
+  "lessons": [
+   "4.17"
+  ]
+ },
+ "greedy-algorithm": {
+  "term": "Greedy algorithm",
+  "def": "An algorithm that builds a solution step by step, always taking the choice that looks best right now and never undoing it. It is only correct when that local choice can be proved safe.",
+  "lessons": [
+   "4.18"
+  ]
+ },
+ "backtracking": {
+  "term": "Backtracking",
+  "def": "Exploring candidate solutions one decision at a time (choose, explore, un-choose) and abandoning a partial solution as soon as it cannot succeed.",
+  "lessons": [
+   "4.18"
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-font="m">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWE Study Guide</title>
+  <meta name="description" content="Interactive study guide for mid-level and senior Java backend engineers: Java, JVM, concurrency, data structures, databases, Spring, distributed systems and system design.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script>
+    /* Apply saved theme and font size before first paint to avoid a flash. */
+    try {
+      var s = (JSON.parse(localStorage.getItem('swe-guide:v1') || '{}').settings) || {};
+      document.documentElement.setAttribute('data-theme', s.theme || 'system');
+      document.documentElement.setAttribute('data-font', s.font || 'm');
+    } catch (e) { /* storage unavailable: defaults stay */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Show navigation" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="#/" class="brand">SWE Study Guide</a>
+
+    <div class="search" role="search">
+      <label class="sr-only" for="searchInput">Search lessons</label>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="Search lessons…" autocomplete="off"
+             aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list">
+      <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+
+    <button id="searchToggle" class="icon-btn only-small" type="button" aria-label="Open search" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+
+    <a href="#/" class="overall" id="overall" aria-label="Overall progress">
+      <span class="overall-bar" aria-hidden="true"><span id="overallFill"></span></span>
+      <span id="overallPct">0%</span>
+    </a>
+
+    <div class="display-menu">
+      <button id="displayBtn" class="icon-btn" type="button" aria-label="Display settings" aria-haspopup="true" aria-expanded="false" aria-controls="displayPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6M15 19l3-8 3 8M16 17h4"/></svg>
+      </button>
+      <div id="displayPanel" class="popover" hidden>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+          <label><input type="radio" name="theme" value="system"> System</label>
+        </fieldset>
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="font" value="s"> S</label>
+          <label><input type="radio" name="font" value="m"> M</label>
+          <label><input type="radio" name="font" value="l"> L</label>
+          <label><input type="radio" name="font" value="xl"> XL</label>
+        </fieldset>
+        <a href="#/settings" class="popover-link">More settings…</a>
+      </div>
+    </div>
+
+    <div class="read-progress" aria-hidden="true"><div id="readBar"></div></div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Course navigation">
+      <div class="sidebar-inner" id="sidebarInner"></div>
+    </nav>
+    <div id="scrim" class="scrim" hidden></div>
+    <main id="main" class="main" tabindex="-1">
+      <noscript><p class="notice">This study guide needs JavaScript to show lessons, quizzes and progress. Please enable it and reload.</p></noscript>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="glossTip" class="gloss-tip" role="tooltip" hidden></div>
+
+  <script src="content/catalog.js"></script>
+  <script src="content/glossary.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/highlight.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/review.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
