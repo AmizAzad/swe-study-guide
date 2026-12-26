@@ -1,0 +1,154 @@
+{
+ "monolith": {
+  "term": "Monolith (monolithic architecture)",
+  "def": "An application built and deployed as one unit that contains all its subdomains and usually one database. All calls are local, and it can still run as many identical copies behind a load balancer.",
+  "lessons": [
+   "16.1"
+  ]
+ },
+ "modular-monolith": {
+  "term": "Modular monolith",
+  "def": "A monolith whose code is split into modules with enforced boundaries, usually one per business area. You keep one deployment and local transactions but gain much of the maintainability of separate services.",
+  "lessons": [
+   "16.1",
+   "16.2"
+  ]
+ },
+ "microservice-architecture": {
+  "term": "Microservice architecture",
+  "def": "An architecture of two or more independently deployable, loosely coupled services. Each owns one or more subdomains, has its own data, and is owned by one team.",
+  "lessons": [
+   "16.1",
+   "16.2",
+   "16.4"
+  ]
+ },
+ "distributed-monolith": {
+  "term": "Distributed monolith",
+  "def": "A system split into services that still have to be changed, tested or deployed together, for example because they share a database or call each other in long synchronous chains. It pays the costs of distribution without the benefits.",
+  "lessons": [
+   "16.1"
+  ]
+ },
+ "conways-law": {
+  "term": "Conway's law",
+  "def": "Melvin Conway's 1968 observation that an organisation designs systems whose structure copies its own communication structure. Teams and service boundaries therefore tend to line up.",
+  "lessons": [
+   "16.1",
+   "16.2"
+  ]
+ },
+ "application-module": {
+  "term": "Application module (Spring Modulith)",
+  "def": "In Spring Modulith, a direct sub-package of the main application package. Its base package is its API; its sub-packages are internal and other modules may not use them.",
+  "lessons": [
+   "16.1"
+  ]
+ },
+ "independent-deployability": {
+  "term": "Independent deployability",
+  "def": "The ability to release one service to production without releasing, or coordinating with, any other service. It is the defining benefit of microservices.",
+  "lessons": [
+   "16.1"
+  ]
+ },
+ "business-capability": {
+  "term": "Business capability",
+  "def": "Something a business does to create value, such as order management or invoicing. Used as a lens for drawing service boundaries that stay stable over time.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "subdomain": {
+  "term": "Subdomain (DDD)",
+  "def": "A part of the business problem space in domain-driven design, classed as core (your differentiator), supporting or generic. Another lens for finding service boundaries.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "strangler-fig": {
+  "term": "Strangler Fig",
+  "def": "A migration pattern: put a routing façade in front of a legacy system and move functionality piece by piece to new code, until the legacy part can be switched off.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "anti-corruption-layer": {
+  "term": "Anti-corruption layer (ACL)",
+  "def": "A translation layer between a new system and a legacy one, so the new model does not take on the legacy system's concepts, names and quirks.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "change-data-capture": {
+  "term": "Change data capture (CDC)",
+  "def": "Reading a database's committed changes, usually from its transaction log, and streaming them elsewhere, for example to keep a new service's database in sync during a migration.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "transitional-architecture": {
+  "term": "Transitional architecture",
+  "def": "Temporary code and infrastructure, such as a routing façade or a sync job, that lets old and new systems run side by side during a migration and is removed afterwards.",
+  "lessons": [
+   "16.2"
+  ]
+ },
+ "api-gateway": {
+  "term": "API gateway",
+  "def": "A single entry point in front of a set of services. It routes requests, can fan one request out to several services, and handles edge concerns such as authentication and rate limiting.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "bff": {
+  "term": "Backend for frontend (BFF)",
+  "def": "A server-side edge service built for one user experience, such as the mobile app, and usually owned by that UI's team. It shapes and aggregates data for that client only.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "service-discovery": {
+  "term": "Service discovery",
+  "def": "How a caller finds the current network addresses of a service's instances. Client-side discovery asks a registry and picks an instance itself; server-side discovery sends requests to a router or load balancer that picks one.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "service-registry": {
+  "term": "Service registry",
+  "def": "A database of service instances and their addresses, kept up to date as instances start, stop and fail health checks. Eureka and Consul are examples.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "service-mesh": {
+  "term": "Service mesh",
+  "def": "Infrastructure that handles service-to-service traffic (mTLS, retries, timeouts, routing, telemetry) outside application code, with proxies placed next to or near each workload.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "sidecar": {
+  "term": "Sidecar",
+  "def": "A helper process or container deployed next to each application instance and sharing its lifecycle, for example a mesh proxy or a log shipper.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "east-west-traffic": {
+  "term": "North-south vs east-west traffic",
+  "def": "North-south traffic enters or leaves the system (client to gateway); east-west traffic flows between services inside it. Gateways mostly handle the first, meshes the second.",
+  "lessons": [
+   "16.4"
+  ]
+ },
+ "eventual-consistency": {
+  "term": "Eventual consistency",
+  "def": "A guarantee that, once updates stop, all copies of the data converge to the same value. In between, readers may see stale data, so the design must tolerate that window.",
+  "lessons": [
+   "16.1",
+   "16.4"
+  ]
+ }
+}
