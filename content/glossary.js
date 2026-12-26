@@ -52,6 +52,20 @@ LP.glossary = {
       "11.5"
     ]
   },
+  "access-token": {
+    "term": "Access token",
+    "def": "A credential, sent as 'Authorization: Bearer …', that a resource server checks to decide what the caller may do. It is meant for an API (its audience), not for the client to read.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "access-denied-handler": {
+    "term": "AccessDeniedHandler",
+    "def": "The strategy that answers an authenticated caller who is not allowed, by default with HTTP 403.",
+    "lessons": [
+      "15.2"
+    ]
+  },
   "action-queue": {
     "term": "ActionQueue",
     "def": "Hibernate's per-session queue of pending inserts, updates, collection changes and deletes. At flush it runs them grouped by kind (inserts before deletes), not in call order.",
@@ -71,6 +85,27 @@ LP.glossary = {
     "def": "A graph representation that stores, for each vertex, the list of its neighbours. It uses V + E space and is the usual choice for sparse graphs.",
     "lessons": [
       "4.13"
+    ]
+  },
+  "advice": {
+    "term": "advice (AOP)",
+    "def": "Code an aspect runs at a join point: @Before, @AfterReturning, @AfterThrowing, @After (like finally) or @Around (wraps the call).",
+    "lessons": [
+      "13.4"
+    ]
+  },
+  "aead": {
+    "term": "AEAD (authenticated encryption)",
+    "def": "Encryption that also produces an authentication tag, such as AES-GCM, so tampering with the ciphertext or its associated data is detected on decryption.",
+    "lessons": [
+      "15.1"
+    ]
+  },
+  "alg-confusion": {
+    "term": "Algorithm confusion (JWT)",
+    "def": "An attack that changes a JWT's alg header, for example to none or to HS256 keyed with the public key, hoping the verifier accepts it. Defence: allow only the expected algorithm.",
+    "lessons": [
+      "15.5"
     ]
   },
   "aliasing": {
@@ -124,6 +159,13 @@ LP.glossary = {
       "10.4"
     ]
   },
+  "anti-corruption-layer": {
+    "term": "Anti-corruption layer (ACL)",
+    "def": "A translation layer between a new system and a legacy one, so the new model does not take on the legacy system's concepts, names and quirks.",
+    "lessons": [
+      "16.2"
+    ]
+  },
   "anti-join": {
     "term": "Anti-join",
     "def": "A query that keeps the rows of one table that have no matching row in another, written with NOT EXISTS or LEFT JOIN … WHERE right.key IS NULL.",
@@ -136,6 +178,34 @@ LP.glossary = {
     "def": "A file recorded during a training run (Project Leyden, JDK 24+) holding pre-loaded, pre-linked classes and method profiles, so later runs start and warm up faster.",
     "lessons": [
       "1.1"
+    ]
+  },
+  "api-gateway": {
+    "term": "API gateway",
+    "def": "A single entry point in front of a set of services. It routes requests, can fan one request out to several services, and handles edge concerns such as authentication and rate limiting.",
+    "lessons": [
+      "16.4"
+    ]
+  },
+  "api-versioning": {
+    "term": "API versioning (Spring 7)",
+    "def": "Built-in support in Spring Framework 7 for routing requests by an API version taken from a header, query parameter, path segment or media-type parameter, with baseline mappings such as \"2.0+\" and Deprecation/Sunset headers.",
+    "lessons": [
+      "14.3"
+    ]
+  },
+  "application-module": {
+    "term": "Application module (Spring Modulith)",
+    "def": "In Spring Modulith, a direct sub-package of the main application package. Its base package is its API; its sub-packages are internal and other modules may not use them.",
+    "lessons": [
+      "16.1"
+    ]
+  },
+  "application-context": {
+    "term": "ApplicationContext",
+    "def": "Spring's full container interface. It extends BeanFactory and automatically registers the post-processors behind annotations and AOP, plus events, messages and lifecycle management.",
+    "lessons": [
+      "13.1"
     ]
   },
   "argument-matcher": {
@@ -159,6 +229,20 @@ LP.glossary = {
       "8.1"
     ]
   },
+  "aspect": {
+    "term": "aspect",
+    "def": "A class that bundles advice and pointcuts for one cross-cutting concern; in Spring an @Aspect bean.",
+    "lessons": [
+      "13.4"
+    ]
+  },
+  "aop": {
+    "term": "aspect-oriented programming (AOP)",
+    "def": "Writing a cross-cutting concern (logging, timing, transactions) once and declaring where it applies, instead of repeating it in every method.",
+    "lessons": [
+      "13.4"
+    ]
+  },
   "atomicity": {
     "term": "Atomicity",
     "def": "The ACID property that all of one transaction's changes take effect or none do, even if the system crashes part-way.",
@@ -173,6 +257,63 @@ LP.glossary = {
       "12.2"
     ]
   },
+  "audience-claim": {
+    "term": "Audience (aud) claim",
+    "def": "The JWT claim naming who a token is for. A resource server must reject tokens whose aud does not include it; Spring checks it only when configured.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "authentication": {
+    "term": "Authentication",
+    "def": "Proving who a caller is, for example with a password, a one-time code, a signed token or a client certificate. A failure is reported as HTTP 401.",
+    "lessons": [
+      "15.1",
+      "15.3"
+    ]
+  },
+  "authentication-entry-point": {
+    "term": "AuthenticationEntryPoint",
+    "def": "The strategy that asks an unauthenticated caller to authenticate: a 401 with WWW-Authenticate for Basic or Bearer, or a redirect to a login page for form login.",
+    "lessons": [
+      "15.2"
+    ]
+  },
+  "authentication-manager": {
+    "term": "AuthenticationManager / ProviderManager",
+    "def": "The interface that turns an authentication request into an authenticated result. ProviderManager, the usual implementation, asks each AuthenticationProvider in turn and can fall back to a parent manager.",
+    "lessons": [
+      "15.3"
+    ]
+  },
+  "authorization": {
+    "term": "Authorization",
+    "def": "Deciding whether an already identified caller may perform a given action on a given resource. A refusal for a known caller is HTTP 403.",
+    "lessons": [
+      "15.1"
+    ]
+  },
+  "authorization-code-grant": {
+    "term": "Authorization code grant",
+    "def": "The OAuth flow in which the browser brings back a short-lived, single-use code that the client exchanges at the token endpoint for tokens, so tokens never travel through the browser URL.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "authorization-server": {
+    "term": "Authorization server",
+    "def": "The OAuth role that authenticates the user, asks for consent if needed, and issues access, refresh and ID tokens to clients.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "authorization-manager": {
+    "term": "AuthorizationManager",
+    "def": "Spring Security's interface for an access decision: authorize(authentication supplier, secured object) returns grant, deny or abstain. URL rules and method annotations are built on it.",
+    "lessons": [
+      "15.4"
+    ]
+  },
   "autoboxing": {
     "term": "Autoboxing",
     "def": "The compiler's automatic conversion of a primitive to its wrapper object (int to Integer via Integer.valueOf), and back again (unboxing, via intValue()).",
@@ -185,6 +326,13 @@ LP.glossary = {
     "def": "A client mode in which every statement is its own transaction and commits as soon as it finishes. JDBC connections and MySQL sessions start in it.",
     "lessons": [
       "10.5"
+    ]
+  },
+  "autowiring": {
+    "term": "autowiring",
+    "def": "Spring choosing the bean to inject by type, narrowed by @Qualifier, @Primary, @Fallback and finally the parameter or field name.",
+    "lessons": [
+      "13.1"
     ]
   },
   "auxiliary-space": {
@@ -210,6 +358,13 @@ LP.glossary = {
       "6.6"
     ]
   },
+  "bff": {
+    "term": "Backend for frontend (BFF)",
+    "def": "A server-side edge service built for one user experience, such as the mobile app, and usually owned by that UI's team. It shapes and aggregates data for that client only.",
+    "lessons": [
+      "16.4"
+    ]
+  },
   "backtracking": {
     "term": "Backtracking",
     "def": "Exploring candidate solutions one decision at a time (choose, explore, un-choose) and abandoning a partial solution as soon as it cannot succeed.",
@@ -229,6 +384,34 @@ LP.glossary = {
     "def": "Hibernate loads the lazy associations of several already-loaded entities in one SELECT, b at a time (@BatchSize or hibernate.default_batch_fetch_size).",
     "lessons": [
       "12.5"
+    ]
+  },
+  "spring-bean": {
+    "term": "bean (Spring)",
+    "def": "An object whose creation, wiring and lifecycle are managed by the Spring container, described by a bean definition (class, scope, dependencies).",
+    "lessons": [
+      "13.1"
+    ]
+  },
+  "bean-lifecycle": {
+    "term": "bean lifecycle",
+    "def": "The steps the container runs for a bean: construct, inject, Aware callbacks, initialization callbacks and post-processing (where proxies appear), use, then destruction callbacks.",
+    "lessons": [
+      "13.3"
+    ]
+  },
+  "bean-scope": {
+    "term": "bean scope",
+    "def": "The rule for how many instances of a bean the container creates and how long they live: singleton, prototype, request, session, application or websocket.",
+    "lessons": [
+      "13.3"
+    ]
+  },
+  "bean-post-processor": {
+    "term": "BeanPostProcessor",
+    "def": "A container extension called before and after each bean's initialization. It may return a different object, which is how @Autowired, @PostConstruct and AOP proxies are implemented.",
+    "lessons": [
+      "13.3"
     ]
   },
   "behaviour-verification": {
@@ -360,6 +543,13 @@ LP.glossary = {
       "8.1"
     ]
   },
+  "broken-access-control": {
+    "term": "Broken access control",
+    "def": "A flaw that lets a user act outside their intended permissions, such as reading another user's data or reaching an admin function. OWASP ranks it A01 in the Top 10:2025.",
+    "lessons": [
+      "15.4"
+    ]
+  },
   "bucket": {
     "term": "Bucket (bin)",
     "def": "One slot of a hash table's internal array. Every key whose hash maps to that slot is stored there, as a short linked chain or, in a crowded HashMap bin, a small tree.",
@@ -388,6 +578,13 @@ LP.glossary = {
       "12.6"
     ]
   },
+  "business-capability": {
+    "term": "Business capability",
+    "def": "Something a business does to create value, such as order management or invoicing. Used as a lens for drawing service boundaries that stay stable over time.",
+    "lessons": [
+      "16.2"
+    ]
+  },
   "byte-buffer": {
     "term": "ByteBuffer",
     "def": "A fixed-capacity block of bytes with a position (next index to use) and a limit (first index not to use). NIO channels read into and write from buffers.",
@@ -400,6 +597,27 @@ LP.glossary = {
     "def": "The platform-neutral instruction set that javac writes into .class files. The JVM interprets it or compiles it to machine code.",
     "lessons": [
       "1.1"
+    ]
+  },
+  "cache-key": {
+    "term": "cache key (Spring)",
+    "def": "The value Spring's cache abstraction stores an entry under. By default: no arguments gives SimpleKey.EMPTY, one argument is the key itself, several arguments are wrapped in a SimpleKey. A SpEL key attribute overrides it.",
+    "lessons": [
+      "14.6"
+    ]
+  },
+  "cache-stampede": {
+    "term": "cache stampede",
+    "def": "Many concurrent requests miss the same cold or just-expired key at once and all hit the database together. Request coalescing (Spring's sync = true), locks or early refresh prevent it.",
+    "lessons": [
+      "14.6"
+    ]
+  },
+  "cache-aside": {
+    "term": "cache-aside",
+    "def": "The application reads the cache first and, on a miss, loads from the database and stores the result. On a write it updates the database, then invalidates the cached entry. Spring's @Cacheable/@CacheEvict implement this pattern.",
+    "lessons": [
+      "14.6"
     ]
   },
   "candidate-key": {
@@ -452,6 +670,13 @@ LP.glossary = {
       "12.4"
     ]
   },
+  "cglib-proxy": {
+    "term": "CGLIB proxy",
+    "def": "A proxy generated at run time as a subclass of the bean's class; it forwards calls to the real target. It cannot override final methods or extend final classes.",
+    "lessons": [
+      "13.4"
+    ]
+  },
   "cgroup": {
     "term": "cgroup (control group)",
     "def": "A Linux kernel feature that limits and accounts the CPU, memory and other resources of a group of processes. Container limits are cgroup limits.",
@@ -465,6 +690,13 @@ LP.glossary = {
     "def": "A behavioural pattern that passes a request along a chain of handlers. In one variant the first handler that accepts it stops the chain; in the pipeline variant every handler gets a look.",
     "lessons": [
       "7.4"
+    ]
+  },
+  "change-data-capture": {
+    "term": "Change data capture (CDC)",
+    "def": "Reading a database's committed changes, usually from its transaction log, and streaming them elsewhere, for example to keep a new service's database in sync during a migration.",
+    "lessons": [
+      "16.2"
     ]
   },
   "characterization-test": {
@@ -495,6 +727,13 @@ LP.glossary = {
       "1.8"
     ]
   },
+  "circular-dependency": {
+    "term": "circular dependency",
+    "def": "Beans that need each other, directly or through a chain. Constructor cycles can never be resolved; Spring Boot rejects all cycles by default.",
+    "lessons": [
+      "13.3"
+    ]
+  },
   "class-initialization": {
     "term": "Class initialization",
     "def": "Running a class’s static field initializers and static blocks, once, just before its first instance creation, static method call or non-constant static field access. The superclass is initialized first.",
@@ -507,6 +746,13 @@ LP.glossary = {
     "def": "Two TDD styles. Classicists (Detroit) use real objects where practical and check state; mockists (London) mock collaborators and check interactions.",
     "lessons": [
       "8.5"
+    ]
+  },
+  "client-credentials-grant": {
+    "term": "Client credentials grant",
+    "def": "The OAuth flow for service-to-service calls: the client authenticates as itself at the token endpoint and receives an access token, with no user involved.",
+    "lessons": [
+      "15.5"
     ]
   },
   "closed-projection": {
@@ -642,6 +888,13 @@ LP.glossary = {
       "6.8"
     ]
   },
+  "component-scan": {
+    "term": "component scanning",
+    "def": "Searching a package and its sub-packages for classes annotated with @Component (or @Service, @Repository, @Controller, @Configuration) and registering them as beans.",
+    "lessons": [
+      "13.2"
+    ]
+  },
   "composite-pattern": {
     "term": "Composite",
     "def": "A structural pattern that builds part-whole trees in which single objects and groups share one interface, so clients treat them the same way.",
@@ -677,11 +930,25 @@ LP.glossary = {
       "6.4"
     ]
   },
+  "conditional-bean": {
+    "term": "conditional bean registration",
+    "def": "Registering a bean only if a Condition matches, via @Conditional or Spring Boot's @ConditionalOnClass, @ConditionalOnProperty, @ConditionalOnMissingBean and similar.",
+    "lessons": [
+      "13.2"
+    ]
+  },
   "configmap": {
     "term": "ConfigMap",
     "def": "A Kubernetes object holding non-secret configuration (up to 1 MiB) that pods consume as environment variables or mounted files.",
     "lessons": [
       "9.4"
+    ]
+  },
+  "connect-timeout": {
+    "term": "connect timeout",
+    "def": "The longest a client waits to establish a connection (TCP, plus TLS if used) before giving up. It does not limit how long the server may take to answer.",
+    "lessons": [
+      "14.4"
     ]
   },
   "connected-component": {
@@ -740,6 +1007,14 @@ LP.glossary = {
       "6.4"
     ]
   },
+  "conways-law": {
+    "term": "Conway's law",
+    "def": "Melvin Conway's 1968 observation that an organisation designs systems whose structure copies its own communication structure. Teams and service boundaries therefore tend to line up.",
+    "lessons": [
+      "16.1",
+      "16.2"
+    ]
+  },
   "cooperative-cancellation": {
     "term": "cooperative cancellation",
     "def": "Stopping a task by asking it (an interrupt or a flag) and letting the task check and exit cleanly, instead of killing the thread.",
@@ -775,6 +1050,13 @@ LP.glossary = {
       "0.1"
     ]
   },
+  "cors-preflight": {
+    "term": "CORS preflight",
+    "def": "An OPTIONS request a browser sends before a cross-origin call with non-simple methods or headers, asking the server which origins, methods and headers it allows.",
+    "lessons": [
+      "15.2"
+    ]
+  },
   "count-down-latch": {
     "term": "CountDownLatch",
     "def": "A one-shot gate: threads wait in await() until countDown() has been called a set number of times. The count can never be reset.",
@@ -808,6 +1090,27 @@ LP.glossary = {
     "def": "The JPA API for building queries as Java objects (CriteriaBuilder, Root, Predicate). Useful for dynamic filters; type-safe when paths use the static metamodel.",
     "lessons": [
       "12.6"
+    ]
+  },
+  "cryptographic-hash": {
+    "term": "Cryptographic hash",
+    "def": "A keyless one-way function such as SHA-256 that maps any input to a fixed-size fingerprint. Anyone can recompute it, so on its own it does not prove who produced the data.",
+    "lessons": [
+      "15.1"
+    ]
+  },
+  "csrf": {
+    "term": "CSRF (cross-site request forgery)",
+    "def": "An attack where another site makes the victim's browser send a state-changing request with the victim's cookies. Spring's CsrfFilter blocks it by requiring a secret token the other site cannot read.",
+    "lessons": [
+      "15.2"
+    ]
+  },
+  "cursor-pagination": {
+    "term": "cursor (keyset) pagination",
+    "def": "Paging by an opaque cursor that encodes where the last page ended, so the next query continues with an indexed range condition. Each page costs the same and inserts do not shift pages, but you cannot jump to page N.",
+    "lessons": [
+      "14.3"
     ]
   },
   "cyclic-barrier": {
@@ -872,6 +1175,21 @@ LP.glossary = {
     "def": "A copy of a mutable argument (or field) made so that the caller and the object no longer share it. Taken in the constructor and, if needed, in getters.",
     "lessons": [
       "1.6"
+    ]
+  },
+  "delegating-filter-proxy": {
+    "term": "DelegatingFilterProxy",
+    "def": "A servlet filter registered with the container that hands each request to a Spring bean filter (FilterChainProxy), looked up lazily because the container starts before the Spring context.",
+    "lessons": [
+      "15.2"
+    ]
+  },
+  "delegating-password-encoder": {
+    "term": "DelegatingPasswordEncoder",
+    "def": "Spring Security's PasswordEncoder that stores hashes as {id}hash, encodes new passwords with a default algorithm and verifies any registered id, which allows algorithm migration.",
+    "lessons": [
+      "15.1",
+      "15.3"
     ]
   },
   "denormalization": {
@@ -974,6 +1292,13 @@ LP.glossary = {
       "4.7"
     ]
   },
+  "digital-signature": {
+    "term": "Digital signature",
+    "def": "A value made with a private key and checked with the matching public key, such as Ed25519 or RS256. Anyone can verify it, but only the key holder can create it.",
+    "lessons": [
+      "15.1"
+    ]
+  },
   "direct-buffer": {
     "term": "direct buffer",
     "def": "A ByteBuffer whose memory may live outside the garbage-collected heap, so native I/O can use it without an extra copy. Costlier to allocate than a heap buffer.",
@@ -1008,6 +1333,13 @@ LP.glossary = {
     "def": "A column that records which subclass a row belongs to, used by SINGLE_TABLE inheritance (and optionally others).",
     "lessons": [
       "12.2"
+    ]
+  },
+  "distributed-monolith": {
+    "term": "Distributed monolith",
+    "def": "A system split into services that still have to be changed, tested or deployed together, for example because they share a database or call each other in long synchronous chains. It pays the costs of distribution without the benefits.",
+    "lessons": [
+      "16.1"
     ]
   },
   "double-dispatch": {
@@ -1152,6 +1484,21 @@ LP.glossary = {
       "1.4"
     ]
   },
+  "etag": {
+    "term": "ETag",
+    "def": "A version label the server sends with a representation. Clients send it back in If-None-Match (to get 304 Not Modified) or If-Match (to update only if nothing changed, otherwise 412).",
+    "lessons": [
+      "14.3"
+    ]
+  },
+  "eventual-consistency": {
+    "term": "Eventual consistency",
+    "def": "A guarantee that, once updates stop, all copies of the data converge to the same value. In between, readers may see stale data, so the design must tolerate that window.",
+    "lessons": [
+      "16.1",
+      "16.4"
+    ]
+  },
   "exception-chaining": {
     "term": "Exception chaining",
     "def": "Passing the original exception as the cause of a new one (new X(msg, cause)), so the full chain is kept for diagnosis and available via getCause().",
@@ -1166,6 +1513,13 @@ LP.glossary = {
       "1.8"
     ]
   },
+  "exception-translation-filter": {
+    "term": "ExceptionTranslationFilter",
+    "def": "The Spring Security filter that turns authentication and access-denied exceptions from later filters into responses: the AuthenticationEntryPoint for unauthenticated callers, the AccessDeniedHandler for authenticated ones.",
+    "lessons": [
+      "15.2"
+    ]
+  },
   "exchanger": {
     "term": "Exchanger",
     "def": "A meeting point where exactly two threads swap one object each.",
@@ -1178,6 +1532,13 @@ LP.glossary = {
     "def": "A switch whose labels cover every possible value of the selector, checked by the compiler. Over a sealed type this needs no default, so a new subtype becomes a compile error.",
     "lessons": [
       "1.9"
+    ]
+  },
+  "exponential-backoff": {
+    "term": "exponential backoff with jitter",
+    "def": "Waiting longer before each retry (for example 100 ms, then 200 ms, then 400 ms, up to a cap) and adding randomness so many clients do not retry in lock-step.",
+    "lessons": [
+      "14.4"
     ]
   },
   "expression-index": {
@@ -1237,6 +1598,13 @@ LP.glossary = {
       "12.5"
     ]
   },
+  "filter-chain-proxy": {
+    "term": "FilterChainProxy",
+    "def": "The Spring bean behind Spring Security's servlet integration. It picks the first SecurityFilterChain whose matcher fits the request, runs it, and clears the SecurityContext afterwards.",
+    "lessons": [
+      "15.2"
+    ]
+  },
   "flaky-test": {
     "term": "Flaky test",
     "def": "A test that sometimes passes and sometimes fails with no change to the code, usually because of time, threads, the network or shared state.",
@@ -1294,6 +1662,13 @@ LP.glossary = {
       "5.4"
     ]
   },
+  "configuration-mode": {
+    "term": "full vs lite configuration mode",
+    "def": "Full mode (@Configuration) subclasses the configuration class so calls between @Bean methods return the container's singleton; lite mode (proxyBeanMethods = false or @Component) treats them as plain method calls.",
+    "lessons": [
+      "13.2"
+    ]
+  },
   "functional-dependency": {
     "term": "Functional dependency",
     "def": "A rule X → Y meaning that rows that agree on columns X must agree on columns Y, for example zip → city.",
@@ -1348,6 +1723,14 @@ LP.glossary = {
     "def": "A unit of build work (compileJava, test, jar). Tasks form a graph, and Gradle runs only the requested task and the tasks it depends on.",
     "lessons": [
       "9.1"
+    ]
+  },
+  "granted-authority": {
+    "term": "Granted authority",
+    "def": "A permission string attached to an authenticated user in Spring Security, such as ROLE_ADMIN or SCOPE_orders.read. A role is an authority with the ROLE_ prefix.",
+    "lessons": [
+      "15.4",
+      "15.5"
     ]
   },
   "graph": {
@@ -1423,6 +1806,13 @@ LP.glossary = {
       "8.1"
     ]
   },
+  "hmac": {
+    "term": "HMAC",
+    "def": "A message authentication code built from a hash and a shared secret key (RFC 2104). It proves integrity and origin, but only to parties that hold the same key.",
+    "lessons": [
+      "15.1"
+    ]
+  },
   "holder-idiom": {
     "term": "holder idiom",
     "def": "Lazy, thread-safe initialisation through a private static nested class whose static final field is set when the nested class is first used; the JVM's class initialisation makes it safe.",
@@ -1444,6 +1834,36 @@ LP.glossary = {
       "11.2"
     ]
   },
+  "http-service-client": {
+    "term": "HTTP service client (@HttpExchange)",
+    "def": "A Java interface whose methods are annotated with @GetExchange, @PostExchange and so on; Spring generates the implementation on top of RestClient or WebClient. Boot 4 registers them through @ImportHttpServices groups.",
+    "lessons": [
+      "14.4"
+    ]
+  },
+  "id-token": {
+    "term": "ID token",
+    "def": "An OIDC JWT about the user's sign-in (sub, auth_time, nonce) whose audience is the client. The client validates it; it must not be sent to APIs as an access token.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "idempotency-key": {
+    "term": "idempotency key",
+    "def": "A unique value the client sends with every attempt of one intended operation (usually in an Idempotency-Key header). The server stores it with the result, so a retry replays the stored response instead of doing the work twice.",
+    "lessons": [
+      "14.3",
+      "14.4"
+    ]
+  },
+  "idempotent-method": {
+    "term": "idempotent method",
+    "def": "An HTTP method whose effect on the server is the same whether it is sent once or many times: the safe methods plus PUT and DELETE. POST and PATCH are not idempotent, so they are not safe to retry blindly.",
+    "lessons": [
+      "14.3",
+      "14.4"
+    ]
+  },
   "identity-column": {
     "term": "Identity column",
     "def": "A column declared GENERATED ALWAYS or BY DEFAULT AS IDENTITY, whose values come from an implicit sequence. It is not unique by itself; pair it with a primary key.",
@@ -1456,6 +1876,13 @@ LP.glossary = {
     "def": "The value Object.hashCode returns when a class does not override it. In HotSpot it is a random-looking number stored in the object header, not the memory address.",
     "lessons": [
       "1.4"
+    ]
+  },
+  "idor": {
+    "term": "IDOR (insecure direct object reference)",
+    "def": "An access-control bug where the server trusts an id from the request (for example /orders/43) without checking that the caller may access that object.",
+    "lessons": [
+      "15.4"
     ]
   },
   "image-layer": {
@@ -1477,6 +1904,13 @@ LP.glossary = {
     "def": "MySQL behaviour where certain statements, notably DDL, commit the current transaction before running, so pending changes can no longer be rolled back.",
     "lessons": [
       "10.5"
+    ]
+  },
+  "independent-deployability": {
+    "term": "Independent deployability",
+    "def": "The ability to release one service to production without releasing, or coordinating with, any other service. It is the defining benefit of microservices.",
+    "lessons": [
+      "16.1"
     ]
   },
   "index-only-scan": {
@@ -1577,6 +2011,13 @@ LP.glossary = {
       "7.1"
     ]
   },
+  "ioc": {
+    "term": "inversion of control (IoC)",
+    "def": "A design in which a framework, not your code, creates objects and connects them. Your classes declare what they need and the container supplies it.",
+    "lessons": [
+      "13.1"
+    ]
+  },
   "inverted-index": {
     "term": "inverted index",
     "def": "A search structure mapping each term to the list of documents (and positions) that contain it, used by Lucene, Elasticsearch and OpenSearch.",
@@ -1654,6 +2095,13 @@ LP.glossary = {
       "12.5"
     ]
   },
+  "join-point": {
+    "term": "join point",
+    "def": "A point in a running program where advice can apply. In Spring AOP it is always the execution of a method on a bean, reached through its proxy.",
+    "lessons": [
+      "13.4"
+    ]
+  },
   "jpa-auditing": {
     "term": "JPA auditing",
     "def": "Spring Data filling @CreatedDate, @LastModifiedDate, @CreatedBy and @LastModifiedBy fields automatically through an entity listener.",
@@ -1701,6 +2149,20 @@ LP.glossary = {
     "def": "Per-thread memory holding one frame per active method call, with its local variables and partial results. Its size is set by -Xss.",
     "lessons": [
       "5.1"
+    ]
+  },
+  "jwks": {
+    "term": "JWKS (JSON Web Key Set)",
+    "def": "A JSON document of public keys, identified by kid, that an issuer publishes so resource servers can verify token signatures and pick up rotated keys.",
+    "lessons": [
+      "15.5"
+    ]
+  },
+  "jwt": {
+    "term": "JWT (JSON Web Token)",
+    "def": "RFC 7519: a compact token of base64url header, claims and signature (or encryption). Signed JWTs can be validated locally with the issuer's public key.",
+    "lessons": [
+      "15.5"
     ]
   },
   "kiss": {
@@ -1955,6 +2417,22 @@ LP.glossary = {
       "2.2"
     ]
   },
+  "method-security": {
+    "term": "Method security",
+    "def": "Authorization checks on Spring bean methods (@PreAuthorize, @PostAuthorize and others), enforced by an AOP proxy around the bean.",
+    "lessons": [
+      "15.4"
+    ]
+  },
+  "microservice-architecture": {
+    "term": "Microservice architecture",
+    "def": "An architecture of two or more independently deployable, loosely coupled services. Each owns one or more subdomains, has its own data, and is owned by one team.",
+    "lessons": [
+      "16.1",
+      "16.2",
+      "16.4"
+    ]
+  },
   "minor-gc": {
     "term": "minor GC (young collection)",
     "def": "A collection of the young generation only. Live objects are copied to a survivor space or promoted; everything else in eden is reclaimed without being touched.",
@@ -1976,11 +2454,26 @@ LP.glossary = {
       "3.5"
     ]
   },
+  "modular-monolith": {
+    "term": "Modular monolith",
+    "def": "A monolith whose code is split into modules with enforced boundaries, usually one per business area. You keep one deployment and local transactions but gain much of the maintainability of separate services.",
+    "lessons": [
+      "16.1",
+      "16.2"
+    ]
+  },
   "monitor": {
     "term": "monitor (intrinsic lock)",
     "def": "The lock built into every Java object, acquired by synchronized and used by wait/notify. Only one thread can own it at a time.",
     "lessons": [
       "6.3"
+    ]
+  },
+  "monolith": {
+    "term": "Monolith (monolithic architecture)",
+    "def": "An application built and deployed as one unit that contains all its subdomains and usually one database. All calls are local, and it can still run as many identical copies behind a load balancer.",
+    "lessons": [
+      "16.1"
     ]
   },
   "monotone-property": {
@@ -2002,6 +2495,13 @@ LP.glossary = {
     "def": "A stack kept in increasing or decreasing order; each new element pops those it beats. Each element is pushed and popped once, giving O(n) for next-greater-style problems.",
     "lessons": [
       "4.4"
+    ]
+  },
+  "mfa": {
+    "term": "Multi-factor authentication (MFA)",
+    "def": "Requiring two or more independent factors, such as a password plus a one-time token or a passkey. Spring Security 7 records each factor as a FACTOR_* authority.",
+    "lessons": [
+      "15.3"
     ]
   },
   "multi-stage-build": {
@@ -2095,6 +2595,20 @@ LP.glossary = {
       "10.6"
     ]
   },
+  "east-west-traffic": {
+    "term": "North-south vs east-west traffic",
+    "def": "North-south traffic enters or leaves the system (client to gateway); east-west traffic flows between services inside it. Gateways mostly handle the first, meshes the second.",
+    "lessons": [
+      "16.4"
+    ]
+  },
+  "oauth2": {
+    "term": "OAuth 2.0",
+    "def": "An IETF framework (RFC 6749) that lets a client obtain limited access to a protected resource on a user's behalf, using access tokens issued by an authorization server instead of the user's password.",
+    "lessons": [
+      "15.5"
+    ]
+  },
   "impedance-mismatch": {
     "term": "Object-relational impedance mismatch",
     "def": "The friction between object models (references, inheritance, identity by ==) and relational models (foreign keys, joins, identity by primary key) that an ORM has to bridge.",
@@ -2124,6 +2638,13 @@ LP.glossary = {
       "5.4"
     ]
   },
+  "one-time-token": {
+    "term": "One-time token (OTT) login",
+    "def": "Login with a short-lived single-use token delivered out of band, usually as an e-mailed magic link. Spring Security has it since 6.4; tokens expire after 5 minutes by default.",
+    "lessons": [
+      "15.3"
+    ]
+  },
   "oom-kill": {
     "term": "OOM kill",
     "def": "The kernel terminating a process with SIGKILL because its cgroup exceeded the memory limit. The container exits with code 137 and Java gets no chance to throw an error.",
@@ -2143,6 +2664,20 @@ LP.glossary = {
     "def": "Keeping a persistence context open for a whole web request so lazy loading works in controllers and views. On by default in Spring Boot; widely considered an anti-pattern.",
     "lessons": [
       "12.5"
+    ]
+  },
+  "openapi": {
+    "term": "OpenAPI",
+    "def": "The standard machine-readable description of an HTTP API: paths, operations, parameters, schemas, status codes and security. Tools generate documentation, clients, mocks and tests from it.",
+    "lessons": [
+      "14.3"
+    ]
+  },
+  "oidc": {
+    "term": "OpenID Connect (OIDC)",
+    "def": "An identity layer on top of OAuth 2.0. Requesting the openid scope adds an ID token that tells the client who signed in.",
+    "lessons": [
+      "15.5"
     ]
   },
   "opportunistic-refactoring": {
@@ -2192,6 +2727,13 @@ LP.glossary = {
     "def": "A subclass instance method with the same signature as an inherited one. The JVM picks the version from the object's run-time class.",
     "lessons": [
       "1.3"
+    ]
+  },
+  "owasp-top-10": {
+    "term": "OWASP Top 10",
+    "def": "OWASP's ranked list of the most important web-application security risk categories. The 2025 edition starts with A01 Broken Access Control.",
+    "lessons": [
+      "15.1"
     ]
   },
   "owning-side": {
@@ -2271,6 +2813,14 @@ LP.glossary = {
       "1.2"
     ]
   },
+  "password-hash": {
+    "term": "Password hash (adaptive)",
+    "def": "A salted, deliberately slow one-way function for storing passwords, such as Argon2id, scrypt, bcrypt or PBKDF2. Its work factor can be raised as hardware gets faster.",
+    "lessons": [
+      "15.1",
+      "15.3"
+    ]
+  },
   "pecs": {
     "term": "PECS",
     "def": "Producer Extends, Consumer Super: read from ? extends T parameters, write into ? super T parameters, and use no wildcard when you do both.",
@@ -2328,6 +2878,13 @@ LP.glossary = {
       "4.5"
     ]
   },
+  "pkce": {
+    "term": "PKCE (Proof Key for Code Exchange)",
+    "def": "RFC 7636: the client sends a hash of a random secret (code_challenge) with the authorization request and the secret itself (code_verifier) with the code, so a stolen code is useless.",
+    "lessons": [
+      "15.5"
+    ]
+  },
   "maven-plugin-goal": {
     "term": "Plugin goal",
     "def": "A single task provided by a Maven plugin, such as surefire:test. Goals bound to lifecycle phases do the actual work of a build.",
@@ -2340,6 +2897,13 @@ LP.glossary = {
     "def": "The smallest unit Kubernetes runs: one or more containers scheduled together on one node, sharing a network address and storage. Pods are replaced, not repaired.",
     "lessons": [
       "9.4"
+    ]
+  },
+  "pointcut": {
+    "term": "pointcut",
+    "def": "An expression that selects join points, such as execution(* com.shop..*Service.*(..)) or @annotation(Timed).",
+    "lessons": [
+      "13.4"
     ]
   },
   "poison-pill": {
@@ -2406,11 +2970,25 @@ LP.glossary = {
       "4.15"
     ]
   },
+  "problem-details": {
+    "term": "problem details (RFC 9457)",
+    "def": "A standard JSON error body, media type application/problem+json, with the members type, title, status, detail and instance plus optional extensions. Spring represents it as ProblemDetail.",
+    "lessons": [
+      "14.3"
+    ]
+  },
   "producer-consumer": {
     "term": "Producer–consumer",
     "def": "A design where some threads create work items and others process them, with a bounded buffer between them so neither side can run away from the other.",
     "lessons": [
       "6.6"
+    ]
+  },
+  "spring-profile": {
+    "term": "profile (Spring)",
+    "def": "A named switch such as dev or prod. Beans marked @Profile are registered only when the profile expression matches the active profiles.",
+    "lessons": [
+      "13.2"
     ]
   },
   "promotion": {
@@ -2420,11 +2998,25 @@ LP.glossary = {
       "5.4"
     ]
   },
+  "property-placeholder": {
+    "term": "property placeholder",
+    "def": "A ${key:default} reference that Spring replaces with the value of a configuration property, or the default after the colon.",
+    "lessons": [
+      "13.2"
+    ]
+  },
   "prototype-pattern": {
     "term": "Prototype",
     "def": "A creational pattern that makes new objects by copying an existing, configured instance.",
     "lessons": [
       "7.2"
+    ]
+  },
+  "prototype-scope": {
+    "term": "prototype scope",
+    "def": "A scope in which the container creates a new instance every time the bean is requested. It runs init callbacks but never destroy callbacks.",
+    "lessons": [
+      "13.3"
     ]
   },
   "proxy-pattern": {
@@ -2467,6 +3059,13 @@ LP.glossary = {
     "def": "Reading related rows at different moments, so the combination seen never existed, such as a total taken halfway through a transfer.",
     "lessons": [
       "10.6"
+    ]
+  },
+  "read-timeout": {
+    "term": "read timeout",
+    "def": "The longest a client waits for the response once the request is sent. With the JDK HttpClient factory Spring applies it as a per-request timeout; without one, a slow server can hold the calling thread indefinitely.",
+    "lessons": [
+      "14.4"
     ]
   },
   "read-write-lock": {
@@ -2569,6 +3168,13 @@ LP.glossary = {
       "10.1"
     ]
   },
+  "refresh-token-rotation": {
+    "term": "Refresh token rotation",
+    "def": "Issuing a new refresh token every time one is used and invalidating the old one, so a stolen refresh token stops working after one use by either party.",
+    "lessons": [
+      "15.5"
+    ]
+  },
   "rejection-policy": {
     "term": "Rejection policy",
     "def": "The RejectedExecutionHandler a ThreadPoolExecutor calls when it cannot accept a task: because it is saturated or shut down.",
@@ -2588,6 +3194,13 @@ LP.glossary = {
     "def": "Checking whether the best known distance to v plus the weight of edge v→w beats the best known distance to w, and if so updating it. Every shortest-path algorithm is an order of relaxations.",
     "lessons": [
       "4.15"
+    ]
+  },
+  "remember-me": {
+    "term": "Remember-me authentication",
+    "def": "A long-lived cookie that logs a user back in after the session has ended, either as a signed hash of username, expiry and password or as a token stored in a database.",
+    "lessons": [
+      "15.3"
     ]
   },
   "removed-entity": {
@@ -2625,12 +3238,26 @@ LP.glossary = {
       "9.4"
     ]
   },
+  "resource-server": {
+    "term": "Resource server",
+    "def": "The OAuth role that hosts the protected API and accepts or rejects access tokens presented as Bearer credentials.",
+    "lessons": [
+      "15.5"
+    ]
+  },
   "ring-buffer": {
     "term": "ring buffer (circular array)",
     "def": "An array used as a queue whose head and tail indexes wrap around the end, so adding and removing at both ends needs no shifting. ArrayDeque is one.",
     "lessons": [
       "3.2",
       "4.4"
+    ]
+  },
+  "role-hierarchy": {
+    "term": "Role hierarchy",
+    "def": "A Spring Security rule set in which one role includes others (ROLE_ADMIN > ROLE_USER), so a higher role passes checks for the lower ones.",
+    "lessons": [
+      "15.4"
     ]
   },
   "rollback-rule": {
@@ -2654,11 +3281,25 @@ LP.glossary = {
       "9.4"
     ]
   },
+  "safe-method": {
+    "term": "safe method",
+    "def": "An HTTP method that asks the server for no change of state: GET, HEAD, OPTIONS and TRACE (RFC 9110). Caches, prefetchers and crawlers rely on this.",
+    "lessons": [
+      "14.3"
+    ]
+  },
   "safepoint": {
     "term": "safepoint",
     "def": "A point in execution where a thread can stop with all its heap references known to the JVM. Threads must reach one before a stop-the-world pause.",
     "lessons": [
       "5.4"
+    ]
+  },
+  "salt": {
+    "term": "Salt",
+    "def": "A random value stored with each password hash so equal passwords hash differently and precomputed tables do not work.",
+    "lessons": [
+      "15.1"
     ]
   },
   "savepoint": {
@@ -2673,6 +3314,13 @@ LP.glossary = {
     "def": "The number of digits after the decimal point. 100.00 has unscaled value 10000 and scale 2; BigDecimal.equals compares scale as well as value.",
     "lessons": [
       "1.10"
+    ]
+  },
+  "scoped-proxy": {
+    "term": "scoped proxy",
+    "def": "A proxy injected in place of a shorter-lived bean (request, session, prototype); each method call is routed to the instance for the current scope.",
+    "lessons": [
+      "13.3"
     ]
   },
   "scoped-value": {
@@ -2708,6 +3356,21 @@ LP.glossary = {
     "def": "An object for credentials. Values are base64-encoded and, by default, stored unencrypted in etcd, so encryption at rest and RBAC are needed.",
     "lessons": [
       "9.4"
+    ]
+  },
+  "security-context": {
+    "term": "SecurityContext / SecurityContextHolder",
+    "def": "The holder of the current Authentication. SecurityContextHolder stores it in a ThreadLocal by default, so it is visible anywhere on the request thread but not on other threads.",
+    "lessons": [
+      "15.2",
+      "15.3"
+    ]
+  },
+  "security-filter-chain": {
+    "term": "SecurityFilterChain",
+    "def": "An ordered list of security filters plus the request matcher that decides which requests it handles. An app can define several, ordered with @Order.",
+    "lessons": [
+      "15.2"
     ]
   },
   "selectivity": {
@@ -2768,6 +3431,34 @@ LP.glossary = {
       "9.4"
     ]
   },
+  "service-discovery": {
+    "term": "Service discovery",
+    "def": "How a caller finds the current network addresses of a service's instances. Client-side discovery asks a registry and picks an instance itself; server-side discovery sends requests to a router or load balancer that picks one.",
+    "lessons": [
+      "16.4"
+    ]
+  },
+  "service-mesh": {
+    "term": "Service mesh",
+    "def": "Infrastructure that handles service-to-service traffic (mTLS, retries, timeouts, routing, telemetry) outside application code, with proxies placed next to or near each workload.",
+    "lessons": [
+      "16.4"
+    ]
+  },
+  "service-registry": {
+    "term": "Service registry",
+    "def": "A database of service instances and their addresses, kept up to date as instances start, stop and fail health checks. Eureka and Consul are examples.",
+    "lessons": [
+      "16.4"
+    ]
+  },
+  "session-fixation": {
+    "term": "Session fixation",
+    "def": "An attack where the attacker plants a known session id in the victim's browser and waits for the victim to log in with it. Changing the session id at login defeats it.",
+    "lessons": [
+      "15.3"
+    ]
+  },
   "shallow-copy": {
     "term": "shallow copy",
     "def": "A new object whose fields are copied as they are, so any objects it refers to (lists, arrays) are shared with the original. Object.clone() makes shallow copies.",
@@ -2801,6 +3492,13 @@ LP.glossary = {
     "def": "A path between two vertices whose edge weights add up to the smallest possible total. With no weights, it is the path with the fewest edges.",
     "lessons": [
       "4.15"
+    ]
+  },
+  "sidecar": {
+    "term": "Sidecar",
+    "def": "A helper process or container deployed next to each application instance and sharing its lifecycle, for example a mesh proxy or a log shipper.",
+    "lessons": [
+      "16.4"
     ]
   },
   "simple-factory": {
@@ -2879,6 +3577,13 @@ LP.glossary = {
     "def": "A reusable, combinable query condition built with the Criteria API, passed to a JpaSpecificationExecutor at runtime.",
     "lessons": [
       "12.9"
+    ]
+  },
+  "spel": {
+    "term": "SpEL (Spring Expression Language)",
+    "def": "An expression language, written #{...}, for querying and manipulating objects at run time: arithmetic, method calls, collection literals and bean references.",
+    "lessons": [
+      "13.2"
     ]
   },
   "spring-data-repository": {
@@ -2973,6 +3678,13 @@ LP.glossary = {
       "5.4"
     ]
   },
+  "strangler-fig": {
+    "term": "Strangler Fig",
+    "def": "A migration pattern: put a routing façade in front of a legacy system and move functionality piece by piece to new code, until the legacy part can be switched off.",
+    "lessons": [
+      "16.2"
+    ]
+  },
   "strategy-pattern": {
     "term": "Strategy pattern",
     "def": "A behavioural pattern that wraps each algorithm in its own object behind one interface, so the client can pick or swap the algorithm at run time. Comparator is the JDK's everyday example.",
@@ -3020,6 +3732,13 @@ LP.glossary = {
     "def": "A test double that returns canned answers, feeding the code under test the indirect inputs a test needs.",
     "lessons": [
       "8.1"
+    ]
+  },
+  "subdomain": {
+    "term": "Subdomain (DDD)",
+    "def": "A part of the business problem space in domain-driven design, classed as core (your differentiator), supporting or generic. Another lens for finding service boundaries.",
+    "lessons": [
+      "16.2"
     ]
   },
   "superkey": {
@@ -3194,6 +3913,13 @@ LP.glossary = {
       "5.4"
     ]
   },
+  "token-introspection": {
+    "term": "Token introspection",
+    "def": "RFC 7662: the resource server posts an opaque token to the authorization server, which answers whether it is active and with what claims. Revocation takes effect immediately unless results are cached.",
+    "lessons": [
+      "15.5"
+    ]
+  },
   "topological-order": {
     "term": "Topological order",
     "def": "An ordering of a directed graph's vertices in which every edge points from an earlier vertex to a later one. It exists exactly when the graph has no directed cycle.",
@@ -3229,6 +3955,13 @@ LP.glossary = {
       "12.10"
     ]
   },
+  "transitional-architecture": {
+    "term": "Transitional architecture",
+    "def": "Temporary code and infrastructure, such as a routing façade or a sync job, that lets old and new systems run side by side during a migration and is removed afterwards.",
+    "lessons": [
+      "16.2"
+    ]
+  },
   "transitive-dependency": {
     "term": "Transitive dependency",
     "def": "A library you did not declare yourself but that arrives because one of your dependencies needs it.",
@@ -3255,6 +3988,13 @@ LP.glossary = {
     "def": "A try statement that declares AutoCloseable resources in its header and closes them automatically, in reverse order, when the block ends.",
     "lessons": [
       "1.8"
+    ]
+  },
+  "ttl": {
+    "term": "TTL (time to live)",
+    "def": "How long a cache entry stays valid after it is written. It bounds how stale a cached value can get when nothing else invalidates it.",
+    "lessons": [
+      "14.6"
     ]
   },
   "type-erasure": {
@@ -3304,6 +4044,13 @@ LP.glossary = {
     "def": "A read-only wrapper such as Collections.unmodifiableList(list): you cannot modify through it, but it reflects later changes to the underlying collection.",
     "lessons": [
       "3.5"
+    ]
+  },
+  "user-details-service": {
+    "term": "UserDetailsService",
+    "def": "The Spring Security interface that loads a user (username, password hash, authorities, account flags) by username, used by DaoAuthenticationProvider for password login.",
+    "lessons": [
+      "15.3"
     ]
   },
   "uuidv7": {
@@ -3367,6 +4114,13 @@ LP.glossary = {
     "def": "An iterator of a java.util.concurrent collection: it never throws ConcurrentModificationException, sees each element present at its creation once, and may or may not see later changes.",
     "lessons": [
       "3.5"
+    ]
+  },
+  "weaving": {
+    "term": "weaving",
+    "def": "Linking aspects to the code they advise. Spring AOP weaves at run time with proxies; AspectJ can weave bytecode at compile time or class-load time.",
+    "lessons": [
+      "13.4"
     ]
   },
   "wildcard": {
