@@ -2,7 +2,7 @@
 
 Source text: `scratchpad\text\Code_29Dec25.txt` (2031 lines, read in full). Image: `scratchpad\img\Code_p31_0.png` (viewed).
 Verification: programs were re-run on **Java 17.0.18** using the harness at
-`C:\Users\AMIZ~1.AZA\AppData\Local\Temp\claude\08f649cf503a79af\061def44-0bf6-43e2-925a-36de61108fbc\scratchpad\verify_code\Verify.java` (single-threaded programs) and `verify_code\conc\*.java` (the three even/odd threading programs). Tag "RUN" = confirmed by execution; "TRACE" = reasoned by hand, not executed; "KNOW" = from general knowledge, verify in Phase 2.
+`SCRATCH\verify_code\Verify.java` (single-threaded programs) and `verify_code\conc\*.java` (the three even/odd threading programs). Tag "RUN" = confirmed by execution; "TRACE" = reasoned by hand, not executed; "KNOW" = from general knowledge, verify in Phase 2.
 
 ---
 

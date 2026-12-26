@@ -3,8 +3,8 @@
 You are writing lessons for an offline, interactive study guide for **mid-level and senior Java backend engineers**. The user approved the outline (`../phase3/OUTLINE.md`) and the template lesson **3.3** (`content/lessons/m03/3.3.js`). Every lesson must match 3.3's structure, depth and quality bar. Read 3.3 in full first.
 
 Paths are relative to the project root (PROJECT, the folder holding `index.html`) unless absolute. The project moved on 2026-12-07; `learning-page/` no longer exists.
-- PROJECT = `C:\Users\amiz.azad\Downloads\Amiz Azad\Personal projects\swe-study-guide\swe-study-guide`
-- SCRATCH = `C:\Users\AMIZ~1.AZA\AppData\Local\Temp\claude\08f649cf503a79af\061def44-0bf6-43e2-925a-36de61108fbc\scratchpad`
+- PROJECT = the repository root
+- SCRATCH = your session scratchpad directory (the task brief gives its path; never commit it or paste it into lessons)
 - JDK 25 = `$USERPROFILE/.jdks/jdk-25.0.5.1+2/bin/` (`java`, `javac`). The default `java` on PATH is 17; don't use it for verification.
 
 ## 1. Inputs for each lesson

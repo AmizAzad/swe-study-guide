@@ -2,7 +2,7 @@
 
 An offline, interactive study guide for mid-level and senior Java backend engineers. It covers Java, the JVM, concurrency, data structures, databases, Spring, distributed systems and system design. It began as nine PDF study notes (`docs/Study_29Dec2025/`) and was rebuilt from cited sources. Every Java behaviour in the lessons was checked by running it on JDK 25.
 
-**Status (2026-12-07):** Part I (Java foundations) is written: 43 of 163 lessons. The rest of the outline appears in the sidebar as *planned*.
+**Status (2026-12-10):** 77 of 163 lessons are written: the Core lessons of Part I (Java foundations), Part II (patterns, testing, build & delivery) and Part III (databases, NoSQL, JPA & transactions), plus template lesson 3.3. The rest of the outline appears in the sidebar as *planned*.
 
 ## Open it
 Double-click `index.html`. No server, build or internet connection is needed. Progress, quiz results, flashcard schedule, notes and bookmarks are stored in your browser only. Use **Settings → Export** to keep a copy or move them to another browser.

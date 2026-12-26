@@ -982,7 +982,7 @@ LP.catalog = {
    "pre": [
     "1.3"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "7.2",
@@ -996,7 +996,7 @@ LP.catalog = {
     "6.2",
     "1.11"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "7.3",
@@ -1009,7 +1009,7 @@ LP.catalog = {
     "7.1",
     "1.3"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "7.4",
@@ -1022,7 +1022,7 @@ LP.catalog = {
     "7.1",
     "2.2"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "7.5",
@@ -1035,7 +1035,7 @@ LP.catalog = {
     "7.4",
     "1.9"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "7.6",
@@ -1062,7 +1062,7 @@ LP.catalog = {
    "pre": [
     "7.1"
    ],
-   "built": false,
+   "built": true,
    "rel": [
     "8.2"
    ]
@@ -1104,7 +1104,7 @@ LP.catalog = {
     "1.3",
     "7.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "8.2",
@@ -1116,7 +1116,7 @@ LP.catalog = {
    "pre": [
     "8.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "8.3",
@@ -1128,7 +1128,7 @@ LP.catalog = {
    "pre": [
     "8.2"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "8.4",
@@ -1154,7 +1154,7 @@ LP.catalog = {
     "8.3",
     "7.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "9.1",
@@ -1166,17 +1166,17 @@ LP.catalog = {
    "pre": [
     "1.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "9.2",
    "m": 9,
-   "t": "Git workflows & code review practice",
-   "full": "Git workflows & code review practice",
+   "t": "Git workflows & pull-request hygiene",
+   "full": "Git workflows & pull-request hygiene: trunk-based vs GitFlow, rebase vs merge, small PRs, commit messages",
    "tier": "C",
    "min": 25,
    "pre": [],
-   "built": false
+   "built": true
   },
   {
    "id": "9.3",
@@ -1189,7 +1189,7 @@ LP.catalog = {
     "9.1",
     "5.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "9.4",
@@ -1201,7 +1201,7 @@ LP.catalog = {
    "pre": [
     "9.3"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "9.5",
@@ -1225,7 +1225,7 @@ LP.catalog = {
    "tier": "C",
    "min": 20,
    "pre": [],
-   "built": false
+   "built": true
   },
   {
    "id": "10.2",
@@ -1237,7 +1237,7 @@ LP.catalog = {
    "pre": [
     "10.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.3",
@@ -1264,7 +1264,7 @@ LP.catalog = {
    "pre": [
     "10.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.5",
@@ -1276,7 +1276,7 @@ LP.catalog = {
    "pre": [
     "10.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.6",
@@ -1288,7 +1288,7 @@ LP.catalog = {
    "pre": [
     "10.5"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.7",
@@ -1313,7 +1313,7 @@ LP.catalog = {
     "10.2",
     "4.9"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.9",
@@ -1338,7 +1338,7 @@ LP.catalog = {
     "10.5",
     "6.7"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "10.11",
@@ -1378,7 +1378,7 @@ LP.catalog = {
     "10.8",
     "11.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "11.3",
@@ -1390,7 +1390,7 @@ LP.catalog = {
    "pre": [
     "11.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "11.4",
@@ -1416,7 +1416,7 @@ LP.catalog = {
     "11.2",
     "11.3"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "11.6",
@@ -1428,7 +1428,7 @@ LP.catalog = {
    "pre": [
     "11.5"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.1",
@@ -1441,7 +1441,7 @@ LP.catalog = {
     "10.2",
     "2.5"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.2",
@@ -1454,7 +1454,7 @@ LP.catalog = {
     "12.1",
     "10.1"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.3",
@@ -1466,7 +1466,7 @@ LP.catalog = {
    "pre": [
     "12.2"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.4",
@@ -1479,7 +1479,7 @@ LP.catalog = {
     "12.3",
     "1.4"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.5",
@@ -1491,7 +1491,7 @@ LP.catalog = {
    "pre": [
     "12.4"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.6",
@@ -1505,7 +1505,7 @@ LP.catalog = {
     "10.2",
     "10.3"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.7",
@@ -1530,7 +1530,7 @@ LP.catalog = {
     "12.3",
     "10.7"
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "12.9",
@@ -1542,7 +1542,7 @@ LP.catalog = {
    "pre": [
     "12.6"
    ],
-   "built": false,
+   "built": true,
    "rel": [
     "13.1"
    ]
@@ -1558,7 +1558,7 @@ LP.catalog = {
     "10.6",
     "12.3"
    ],
-   "built": false,
+   "built": true,
    "rel": [
     "13.4"
    ]

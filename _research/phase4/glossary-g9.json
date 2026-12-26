@@ -1,0 +1,262 @@
+{
+  "maven-coordinates": {
+    "term": "Coordinates (GAV)",
+    "def": "The groupId:artifactId:version triple that names a library in a Maven repository, for example org.junit:junit-bom:6.1.3.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "transitive-dependency": {
+    "term": "Transitive dependency",
+    "def": "A library you did not declare yourself but that arrives because one of your dependencies needs it.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "build-lifecycle": {
+    "term": "Build lifecycle (Maven)",
+    "def": "An ordered list of phases such as compile, test and package. Asking Maven for one phase runs every phase before it.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "maven-plugin-goal": {
+    "term": "Plugin goal",
+    "def": "A single task provided by a Maven plugin, such as surefire:test. Goals bound to lifecycle phases do the actual work of a build.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "gradle-task": {
+    "term": "Gradle task",
+    "def": "A unit of build work (compileJava, test, jar). Tasks form a graph, and Gradle runs only the requested task and the tasks it depends on.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "dependency-scope": {
+    "term": "Dependency scope",
+    "def": "Maven's setting for where a dependency is visible: compile, provided, runtime, test, system or import. Gradle expresses the same idea with configurations such as implementation and testImplementation.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "dependency-mediation": {
+    "term": "Dependency mediation",
+    "def": "How a build tool picks one version when several versions of a library are requested. Maven chooses the nearest definition; Gradle chooses the highest version.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "maven-bom": {
+    "term": "BOM (bill of materials)",
+    "def": "A Maven pom that only lists managed versions. Importing it lets you declare related artifacts without repeating their version numbers.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "reproducible-build": {
+    "term": "Reproducible build",
+    "def": "A build that produces bit-for-bit identical artifacts from the same source, environment and instructions, so anyone can check that a published binary matches its source.",
+    "lessons": [
+      "9.1"
+    ]
+  },
+  "trunk-based-development": {
+    "term": "Trunk-based development",
+    "def": "A branching model where everyone integrates into one shared branch (the trunk, usually main) at least daily, using only short-lived branches if any.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "pull-request": {
+    "term": "Pull request",
+    "def": "A request to merge a branch into another, shown with its diff so teammates can review it and CI can check it before the merge. Google's guides call the same thing a CL (changelist).",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "gitflow": {
+    "term": "GitFlow",
+    "def": "A branching model with permanent master and develop branches plus feature, release and hotfix branches; suited to software that ships several versions.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "merge-commit": {
+    "term": "Merge commit",
+    "def": "A commit with two (or more) parents that joins separate lines of history without rewriting either.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "rebase": {
+    "term": "Rebase",
+    "def": "Replaying a branch's commits on top of another base. The changes are the same but every replayed commit is new, with a new SHA, giving a linear history.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "squash-merge": {
+    "term": "Squash merge",
+    "def": "Bringing a whole branch in as a single new commit with one parent; the branch's individual commits do not become part of the target's history.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "force-with-lease": {
+    "term": "--force-with-lease",
+    "def": "A safer force-push: it overwrites the remote branch only if the branch still points where your last fetch said, so it will not silently discard someone else's new commits.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "git-bisect": {
+    "term": "git bisect",
+    "def": "A binary search through history for the first commit where a test starts failing; it needs about log2 N test runs for N commits.",
+    "lessons": [
+      "9.2"
+    ]
+  },
+  "container-image": {
+    "term": "Container image",
+    "def": "A packaged, read-only filesystem plus start-up settings (command, user, environment) from which containers are started.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "cgroup": {
+    "term": "cgroup (control group)",
+    "def": "A Linux kernel feature that limits and accounts the CPU, memory and other resources of a group of processes. Container limits are cgroup limits.",
+    "lessons": [
+      "9.3",
+      "9.4"
+    ]
+  },
+  "image-layer": {
+    "term": "Image layer",
+    "def": "One read-only filesystem change in an image, created by one Dockerfile instruction. Layers are cached, stored and downloaded separately.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "multi-stage-build": {
+    "term": "Multi-stage build",
+    "def": "A Dockerfile with several FROM stages where only selected files are copied into the final stage, so build tools never reach the runtime image.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "container-awareness": {
+    "term": "JVM container awareness",
+    "def": "The JVM reading cgroup memory and CPU limits (UseContainerSupport, on by default on Linux) and sizing the heap, GC and thread pools from them instead of from the host.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "oom-kill": {
+    "term": "OOM kill",
+    "def": "The kernel terminating a process with SIGKILL because its cgroup exceeded the memory limit. The container exits with code 137 and Java gets no chance to throw an error.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "layered-jar": {
+    "term": "Layered jar",
+    "def": "A Spring Boot jar whose layers.idx file splits contents into dependencies, loader, snapshot dependencies and application, so each can become its own image layer.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "buildpacks": {
+    "term": "Cloud Native Buildpacks",
+    "def": "A tool chain that turns application source or a jar into an OCI image without a Dockerfile, choosing and maintaining the runtime base for you.",
+    "lessons": [
+      "9.3"
+    ]
+  },
+  "pod": {
+    "term": "Pod",
+    "def": "The smallest unit Kubernetes runs: one or more containers scheduled together on one node, sharing a network address and storage. Pods are replaced, not repaired.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "k8s-deployment": {
+    "term": "Deployment (Kubernetes)",
+    "def": "An object that declares a pod template and replica count; it manages one ReplicaSet per template version and rolls pods from the old version to the new.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "k8s-service": {
+    "term": "Service (Kubernetes)",
+    "def": "A stable name and virtual address for the ready pods matching a label selector. ClusterIP (in-cluster) is the default type.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "configmap": {
+    "term": "ConfigMap",
+    "def": "A Kubernetes object holding non-secret configuration (up to 1 MiB) that pods consume as environment variables or mounted files.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "k8s-secret": {
+    "term": "Secret (Kubernetes)",
+    "def": "An object for credentials. Values are base64-encoded and, by default, stored unencrypted in etcd, so encryption at rest and RBAC are needed.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "startup-probe": {
+    "term": "Startup probe",
+    "def": "A check that the application has finished starting. Liveness and readiness probes wait until it succeeds; if it never does, the container is restarted.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "liveness-probe": {
+    "term": "Liveness probe",
+    "def": "A periodic check whose failure makes the kubelet restart the container. It should detect only failures a restart can fix, never external outages.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "readiness-probe": {
+    "term": "Readiness probe",
+    "def": "A periodic check of whether a pod should receive traffic. On failure the pod is removed from Service endpoints but keeps running.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "resource-request": {
+    "term": "Resource request",
+    "def": "The CPU and memory a container asks for. The scheduler places pods using requests, and the kubelet reserves at least that amount.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "resource-limit": {
+    "term": "Resource limit",
+    "def": "The most CPU or memory a container may use, enforced by the kernel: CPU by throttling, memory by OOM kills.",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "rolling-update": {
+    "term": "Rolling update",
+    "def": "Replacing pods gradually, bounded by maxSurge (extra pods allowed, 25% rounded up by default) and maxUnavailable (pods allowed down, 25% rounded down).",
+    "lessons": [
+      "9.4"
+    ]
+  },
+  "prestop-hook": {
+    "term": "preStop hook",
+    "def": "A container lifecycle hook that runs before SIGTERM when a pod is terminated; a short sleep here lets load balancers stop routing before the app begins shutting down.",
+    "lessons": [
+      "9.4"
+    ]
+  }
+}

@@ -2,10 +2,10 @@ TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
 Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
 Running breadth-first search Model-Checking with fp 0 and seed -8388463804669778214 with 1 worker on 12 cores with 6076MB heap and 64MB offheap memory [pid: 45604] (Windows 11 10.0 amd64, Oracle Corporation 17.0.18 x86_64, MSBDiskFPSet, DiskStateQueue).
 Starting SANY...
-Parsing file C:\Users\amiz.azad\Downloads\Amiz Azad\Personal projects\swe-study-guide\swe-study-guide\docs\statechart\LessonProgress.tla
-Parsing file C:\Users\amiz.azad\AppData\Local\Temp\loopstack-tlc-xQl82P\Naturals.tla
-Parsing file C:\Users\amiz.azad\AppData\Local\Temp\loopstack-tlc-xQl82P\FiniteSets.tla
-Parsing file C:\Users\amiz.azad\AppData\Local\Temp\loopstack-tlc-xQl82P\Sequences.tla
+Parsing file PROJECT\docs\statechart\LessonProgress.tla
+Parsing file %TEMP%\loopstack-tlc-xQl82P\Naturals.tla
+Parsing file %TEMP%\loopstack-tlc-xQl82P\FiniteSets.tla
+Parsing file %TEMP%\loopstack-tlc-xQl82P\Sequences.tla
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets

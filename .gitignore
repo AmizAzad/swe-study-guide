@@ -1,0 +1,3 @@
+node_modules/
+# stray program output in the repo root
+/out.txt

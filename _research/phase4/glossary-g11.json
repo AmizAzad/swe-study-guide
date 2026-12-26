@@ -1,0 +1,17 @@
+{
+  "table-partitioning": { "term": "partitioning (table)", "def": "Splitting one logical table into smaller physical pieces on the same database server. Queries still name the one table; the database decides which pieces to read.", "lessons": ["11.2"] },
+  "sharding": { "term": "sharding", "def": "Splitting a dataset across separate database servers (shards), each holding a subset of the rows. Requests must be routed to the shard that owns the data.", "lessons": ["11.2"] },
+  "partition-key": { "term": "partition key (shard key)", "def": "The column or columns whose value decides which partition or shard a row belongs to.", "lessons": ["11.2"] },
+  "partition-pruning": { "term": "partition pruning", "def": "The planner skipping partitions that cannot contain matching rows, at plan time or at execution time. Check it with EXPLAIN.", "lessons": ["11.2"] },
+  "hotspot": { "term": "hotspot", "def": "One partition, shard or node receiving far more traffic than the others, for example because keys are monotonic or one key is very popular.", "lessons": ["11.2"] },
+  "consistent-hashing": { "term": "consistent hashing", "def": "Placing nodes and keys on a hash ring so a key belongs to the next node clockwise. Adding or removing a node moves only about 1/N of the keys.", "lessons": ["11.2"] },
+  "virtual-node": { "term": "virtual node (vnode, token)", "def": "One of many ring positions owned by a single physical node. Many virtual nodes per server even out load and spread a join or leave across all servers.", "lessons": ["11.2"] },
+  "network-partition": { "term": "network partition", "def": "A failure in which some nodes cannot exchange messages with others while every node keeps running and receiving requests.", "lessons": ["11.3"] },
+  "linearizability": { "term": "linearizability", "def": "A consistency model in which every operation appears to take effect at a single instant between its start and end, so a replicated system behaves like one up-to-date copy. CAP's C.", "lessons": ["11.3"] },
+  "last-write-wins": { "term": "last-write-wins (LWW)", "def": "A conflict rule that keeps the value with the latest timestamp and silently discards concurrent writes. It depends on clocks, which can be skewed.", "lessons": ["11.3"] },
+  "pacelc": { "term": "PACELC", "def": "Abadi's extension of CAP: if there is a Partition, trade Availability against Consistency; Else, trade Latency against Consistency.", "lessons": ["11.3"] },
+  "access-pattern": { "term": "access pattern", "def": "The set of reads and writes a system performs: which keys, filters and orderings, how often, and with what latency target. NoSQL schemas are designed around it.", "lessons": ["11.5"] },
+  "clustering-key": { "term": "clustering columns (clustering key)", "def": "In Cassandra-style tables, the primary-key columns after the partition key. They sort rows inside a partition.", "lessons": ["11.5"] },
+  "inverted-index": { "term": "inverted index", "def": "A search structure mapping each term to the list of documents (and positions) that contain it, used by Lucene, Elasticsearch and OpenSearch.", "lessons": ["11.5"] },
+  "fencing-token": { "term": "fencing token", "def": "A number that increases each time a lock is granted. The storage being protected rejects writes carrying an older token, so a lock holder that paused past its lease cannot do damage.", "lessons": ["11.6"] }
+}

@@ -82,7 +82,8 @@ function check(name, ok, detail) { results.push({ name, ok: !!ok, detail: detail
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
     check(`[${w}] search Enter navigates`, (await page.evaluate(() => location.hash)) === '#/lesson/3.3');
-    await page.goto(URL + '#/lesson/7.1'); await page.waitForSelector('#lesson-title');
+    const plannedId = await page.evaluate(() => LP.catalog.lessons.find(l => !l.built).id);   // first unwritten lesson
+    await page.goto(URL + '#/lesson/' + plannedId); await page.waitForSelector('#lesson-title');
     const planned = await page.textContent('.planned-box').catch(() => '');
     check(`[${w}] planned lesson shows planned state`, /planned/.test(planned));
 

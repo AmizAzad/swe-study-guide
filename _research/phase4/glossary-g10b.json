@@ -1,0 +1,212 @@
+{
+  "isolation-level": {
+    "term": "isolation level",
+    "def": "A setting (READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE) that decides which anomalies a database allows between transactions running at the same time. Engines implement the same names differently.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "anomaly": {
+    "term": "anomaly (isolation)",
+    "def": "A wrong result caused by two transactions interleaving, such as a dirty read, lost update or write skew. Weaker isolation levels allow more of them.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "dirty-read": {
+    "term": "dirty read",
+    "def": "Reading a value another transaction has written but not yet committed. If that transaction rolls back, the reader used data that never existed.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "non-repeatable-read": {
+    "term": "non-repeatable read",
+    "def": "Reading the same row twice in one transaction and getting different values, because another transaction committed a change in between.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "phantom-read": {
+    "term": "phantom",
+    "def": "Running the same query twice in one transaction and getting a different set of rows, because another transaction inserted or deleted a matching row.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "lost-update": {
+    "term": "lost update",
+    "def": "Two transactions read a value, each computes a new one and writes it; the second write silently erases the first.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "read-skew": {
+    "term": "read skew",
+    "def": "Reading related rows at different moments, so the combination seen never existed, such as a total taken halfway through a transfer.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "write-skew": {
+    "term": "write skew",
+    "def": "Two transactions read the same facts and each updates a different row; together they break a rule that each one kept on its own. Snapshot isolation allows it.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "snapshot-isolation": {
+    "term": "snapshot isolation (SI)",
+    "def": "Each transaction reads from a snapshot of committed data taken when it starts, and a write to a row changed since then is rejected (first updater or committer wins). It prevents lost updates but allows write skew. PostgreSQL REPEATABLE READ is SI.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "ssi": {
+    "term": "Serializable Snapshot Isolation (SSI)",
+    "def": "PostgreSQL's SERIALIZABLE: snapshot isolation plus non-blocking tracking of read/write dependencies, which aborts one transaction (SQLSTATE 40001) when a non-serializable pattern could form.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "consistent-read": {
+    "term": "consistent read (InnoDB)",
+    "def": "A plain SELECT in InnoDB that reads a snapshot rebuilt from undo logs, without taking locks. At REPEATABLE READ the snapshot comes from the transaction's first read.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "next-key-lock": {
+    "term": "next-key lock",
+    "def": "An InnoDB lock on an index record plus the gap before it. Locking reads and writes over a range take them at REPEATABLE READ, which stops other sessions inserting into that range.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "mvcc": {
+    "term": "MVCC (multiversion concurrency control)",
+    "def": "Keeping several versions of a row so that readers see a consistent snapshot without blocking writers. PostgreSQL keeps old versions in the table and removes them with VACUUM; InnoDB keeps them in undo logs.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "mvcc-snapshot": {
+    "term": "snapshot (MVCC)",
+    "def": "A record of which transactions had committed at a given moment. A query using the snapshot sees exactly the row versions those transactions produced.",
+    "lessons": [
+      "10.6"
+    ]
+  },
+  "b-plus-tree": {
+    "term": "B+tree",
+    "def": "A balanced tree of fixed-size pages: inner pages hold separator keys, and linked leaf pages hold every key in order with a pointer to its row. The default index structure in PostgreSQL and InnoDB.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "clustered-index": {
+    "term": "clustered index",
+    "def": "An index whose leaf pages hold the table rows themselves, in key order. In InnoDB the PRIMARY KEY index is the clustered index.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "secondary-index": {
+    "term": "secondary index",
+    "def": "Any index other than the clustered one. In InnoDB its entries hold the indexed columns plus the primary key, which is used to fetch the row.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "composite-index": {
+    "term": "composite index",
+    "def": "An index on several columns, sorted by the first column, then the second within it, and so on.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "leftmost-prefix": {
+    "term": "leftmost-prefix rule",
+    "def": "A composite index on (a, b, c) can narrow searches on a, on a and b, or on all three, but not on b or c alone (unless the engine can skip-scan).",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "covering-index": {
+    "term": "covering index",
+    "def": "An index that contains every column a query needs, so the database can answer from the index without reading the table rows.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "index-only-scan": {
+    "term": "index-only scan",
+    "def": "A PostgreSQL plan that reads only the index. It still checks the table for pages the visibility map does not mark all-visible (reported as Heap Fetches).",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "visibility-map": {
+    "term": "visibility map",
+    "def": "PostgreSQL's per-table bitmap marking heap pages whose rows are all visible to every transaction. VACUUM sets the bits; any change clears them.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "selectivity": {
+    "term": "selectivity",
+    "def": "The fraction of rows a condition keeps. Indexes pay off for selective conditions; for conditions that keep most rows a sequential scan is cheaper.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "expression-index": {
+    "term": "expression index",
+    "def": "An index on the result of an expression, such as lower(email). It helps only queries that use exactly that expression.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "gin-index": {
+    "term": "GIN index",
+    "def": "PostgreSQL's generalized inverted index: maps each item (array element, jsonb key, word) to the rows containing it. Used for containment and full-text search.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "brin-index": {
+    "term": "BRIN index",
+    "def": "PostgreSQL's block range index: stores only a summary (such as min and max) per range of table blocks. Tiny, and useful when the table's physical order follows the column.",
+    "lessons": [
+      "10.8"
+    ]
+  },
+  "bind-parameter": {
+    "term": "bind parameter (placeholder)",
+    "def": "A ? in a PreparedStatement's SQL that is filled in with a typed setter. The value is sent as data, separately from the SQL text or escaped by the driver, so it cannot change the query's structure.",
+    "lessons": [
+      "10.10"
+    ]
+  },
+  "sql-injection": {
+    "term": "SQL injection",
+    "def": "An attack where input pasted into SQL text changes the query's structure, for example x' OR '1'='1 turning a lookup into 'return every row'. Prevented by bind parameters and allow-lists.",
+    "lessons": [
+      "10.10"
+    ]
+  },
+  "allow-list": {
+    "term": "allow-list",
+    "def": "A fixed set of permitted values chosen by the developer. User input is mapped onto it, so only known strings (such as column names) ever reach the SQL.",
+    "lessons": [
+      "10.10"
+    ]
+  },
+  "connection-pool": {
+    "term": "connection pool",
+    "def": "A set of open database connections that are lent to callers and returned on close(), avoiding the cost of opening a connection per request and capping how many run at once.",
+    "lessons": [
+      "10.10"
+    ]
+  }
+}

@@ -690,7 +690,7 @@ Confidence is high / med / low. "V2" means verify in Phase 2.
 
 ### 4f. Privacy/publishing note
 
-- **p48**: `Paths.get("C:\\Users\\amiz.azad\\Self Learning\\SelfLearningJava\\src\\data.txt")` contains the author's local username and path. Replace with a generic path before publishing.
+- **p48**: a `Paths.get(...)` call uses an absolute Windows path that contains the author's username and home folders. Replace with a generic path before publishing.
 - **p21, p44**: sample name "Amiz" in example data. Harmless, but consider neutral names.
 - Video screenshots (p25–p49) are third-party content. Redraw them; don't embed.
 
